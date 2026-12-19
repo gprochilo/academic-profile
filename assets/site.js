@@ -114,18 +114,16 @@ function launch() {
     const plain=mode==="control";
     body.classList.toggle("plain",plain);
     one(".group .swatch").className="swatch "+(plain?"red":"blue");
-    const titles={intervention:"Intervention",control:"Control",designed:"Modern design"};
-    id("assignment").textContent=titles[mode];
-    const note=id("edition-note");
-    // People who skip the draw or decline consent haven't been assigned a group.
-    note.hidden=mode==="designed";
-    note.textContent=note.hidden?"":plain
-      ?"The intervention is modern web design. For comparison, you get the same content in Times New Roman."
-      :"You’re seeing the modern design we’re testing. The control group sees the same content in a plain layout.";
+    id("assignment").textContent=plain
+      ?"You are viewing the control webpage."
+      :"You are viewing the intervention webpage.";
+    id("edition-note").textContent=plain
+      ?"This is the plain page we use for comparison. The intervention page has the same content in a modern layout."
+      :"This is the modern design we’re testing. The control page has the same content in a plain layout.";
     all(".style-switch").forEach(b=>b.textContent=plain?"View modern version":"View plain version");
     one('meta[name="theme-color"]').content=plain?"#ffffff":"#f7f4eb";
   }
-  const game=window.ResearchCentre?.mount({
+  const coin=window.Coin.mount({
     draw:drawGroup,
     visit:dest=>{location.hash=dest}
   });
@@ -134,19 +132,19 @@ function launch() {
     // Retain bookmarks and shared links from earlier versions of the site.
     if(dest==="waitlist"||dest==="tails")dest="control";
     if(dest==="heads")dest="intervention";
-    if(dest==="flip")dest="start";
+    if(dest==="flip"||dest==="game")dest="start";
     const mode=dest==="intervention"||dest==="control";
     if(!mode && !id(dest))dest="start";
-    // Keep fragment links to game controls from hiding their parent screen.
-    if(!mode && cover.contains?.(id(dest)) && dest!=="game")dest="start";
-    const entrance=dest==="start"||dest==="game";
+    // Bookmarks to cover controls should keep the cover visible.
+    if(!mode && cover.contains(id(dest)))dest="start";
+    const entrance=dest==="start";
     const first=edition.hidden||entrance;
     showMenu(false);
     if(dialog.open)dialog.close();
     if(!audio.paused)audio.pause();
     cover.hidden=!entrance;
     edition.hidden=entrance;
-    game?.reset(entrance);
+    coin.reset(entrance);
     setEdition(mode?dest:first?"designed":editionName);
     const section=mode?status:id(dest);
     if(section.tagName==="DETAILS")section.open=true;
@@ -155,15 +153,16 @@ function launch() {
       else a.removeAttribute("aria-current");
     }
     const top=mode||entrance||dest==="about";
-    if(dest==="game") id("landscape").focus({preventScroll:true});
     if(top) window.scrollTo(0,0);
     else section.scrollIntoView({block:"start"});
-    if(navigate&&dest!=="game")(entrance?id("title"):section).focus({preventScroll:true});
+    if(navigate)(entrance?id("title"):section).focus({preventScroll:true});
   }
   window.addEventListener("hashchange",()=>route(true));
   all(".style-switch").forEach(button=>button.addEventListener("click",()=>{
     const footer=!!button.closest("footer");
     setEdition(body.classList.contains("plain")?"intervention":"control");
+    // A copied link to the top of a switched page should open that same design.
+    if(!footer&&location.protocol!=="file:")history.replaceState(null,"","#"+editionName);
     const target=footer?id("contact"):status;
     target.scrollIntoView({block:footer?"end":"start"});
     button.focus({preventScroll:true});

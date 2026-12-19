@@ -8,8 +8,7 @@
   <meta name="theme-color" content="#f7f4eb">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/arcade.js" defer></script>
-  <script src="assets/centre.js" defer></script>
+  <script src="assets/coin.js" defer></script>
   <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -30,83 +29,61 @@
     <button type="button" class="menu dynamic" aria-controls="navigation" aria-expanded="false">Menu</button>
   </header>
   <main>
-    <!-- The game changes only the layout. All sections are also reachable directly. -->
+    <!-- The same content is available with or without a toss. -->
     <div id="start" class="cover wrap" hidden>
       <div class="spread">
         <div class="lede">
           <h1 tabindex="-1" id="title">A randomised<br>website<span class="stop">.</span></h1>
-          <p data-field="intro">I’m Guy. I teach statistics and run randomised trials. I’ve made two versions of this site.</p>
-          <p class="directions">Which one will you get? Talk to the <span class="staff">allocation staff <span aria-hidden="true">(<canvas id="allocator-icon" width="13" height="16"></canvas>)</span></span> in the game window <span class="beside">on the right</span><span class="above">above</span>. Tap around and see what else you can find.</p>
-          <a class="bypass" href="#about">Skip randomisation</a>
+          <p class="experiment" data-field="intro">Would more people read my latest paper on a plain webpage or a modern one?</p>
+          <p class="explain">I made two versions to show how an experiment works. Both have the same content. A coin toss decides which design you see.</p>
+          <p class="explain">In a real study, I’d compare the percentage of visitors in each group who read the paper.</p>
+          <div class="actions">
+            <button id="toss" type="button" class="primary">Flip the coin</button>
+            <a class="bypass" href="#about">Skip randomisation</a>
+          </div>
+          <p class="demo">This is a demo. I don’t track what you read.</p>
         </div>
-        <div class="play-space">
-          <section id="game" aria-label="Prochilo’s Research Centre, optional allocation game" hidden>
-            <div class="game-bar">
-              <svg viewBox="0 0 17 13" aria-hidden="true"><path fill="currentColor" d="M2 1h13v2h1v2h1v6h-1v1h-3v-1h-1V9H5v2H4v1H1v-1H0V5h1V3h1z"/><path fill="#181931" d="M4 3h1v2h2v1H5v2H4V6H2V5h2zm9 0h2v2h-2zm-3 2h2v2h-2z"/></svg>
-              <span>Prochilo’s Research Centre</span>
-              <button type="button" id="game-sound" title="Mute sound effects" aria-label="Mute sound effects" aria-pressed="false" hidden>
-                <svg viewBox="0 0 17 14" aria-hidden="true" fill="currentColor">
-                  <path d="M0 5h3V4h1V3h1V2h1V1h2v12H6v-1H5v-1H4v-1H3V9H0Z"/>
-                  <path class="waves" d="M10 4h1v1h1v4h-1v1h-1V8h1V6h-1ZM13 2h1v1h1v2h1v4h-1v2h-1v1h-1v-2h1V4h-1Z"/>
-                  <path class="quiet" d="M10 4h2v1h1v1h1V5h1V4h2v2h-1v1h-1v1h1v1h1v2h-2v-1h-1V9h-1v1h-1v1h-2V9h1V8h1V7h-1V6h-1Z"/>
-                </svg><span>Mute</span>
-              </button>
-            </div>
-            <canvas id="landscape" width="192" height="128" tabindex="0" role="img" aria-label="Step off Melbourne tram 109. Click to walk or chat. Use arrow keys or WASD to move and Enter to talk to a nearby person or go to the allocator. Press 1, 2 or 3 to chat with a visitor, P to meet Pip, B for the tram bell and M to mute."></canvas>
-            <div class="pip-layer">
-              <img id="pip-portrait" src="assets/pip.webp" width="1150" height="1519" alt="">
-              <img id="pip-bite" src="assets/pip-bite.webp" width="1536" height="2048" alt="Pip bites a hand.">
-              <img id="pip-purr" src="assets/pip-purr.webp" width="1536" height="2048" alt="A very close view of Pip’s green eye and pink nose.">
-              <button type="button" id="meet-pip" aria-label="Meet Pip, Dr Prochilo’s cat" title="Meet Pip" aria-keyshortcuts="P 4"></button>
-            </div>
-            <audio id="tram-audio" src="assets/tram.wav" preload="auto" hidden></audio>
-            <span class="assist" role="status" id="game-note"></span>
-            <div class="pad" id="pad">
-              <span class="on-key">Click to walk or chat <kbd>← ↑ ↓ →</kbd></span>
-              <span class="on-tap">Tap to walk or chat</span>
-              <button type="button" id="advance" aria-label="Walk up to the allocation staff">Walk up</button>
-            </div>
-            <div id="story" class="story" tabindex="-1" hidden>
-              <div role="status" aria-atomic="true">
-                <strong id="voice"></strong>
-                <p id="speech"></p>
-              </div>
-              <div class="answers">
-                <button type="button" id="accept"></button>
-                <button type="button" id="decline">No thanks</button>
-              </div>
-            </div>
-          </section>
-        </div>
+        <button id="coin" type="button" aria-label="Flip the coin" aria-describedby="coin-guide">
+          <canvas width="128" height="112" id="coin-art" aria-hidden="true"></canvas>
+        </button>
+        <span class="assist" role="status" aria-atomic="true" id="coin-result"></span>
       </div>
       <div class="key">
-        <div><span class="swatch blue"></span><span class="condition">Intervention <small>Modern design</small></span></div>
-        <div><span class="swatch red"></span><span class="condition">Control <small>Plain design</small></span></div>
-        <button id="protocol-button" type="button" aria-haspopup="dialog"><span aria-hidden="true">i</span>Information sheet</button>
+        <div id="coin-guide">
+          <span class="condition"><span class="swatch blue"></span><span><b>Heads</b><small>Modern design</small></span></span>
+          <span class="condition"><span class="swatch red"></span><span><b>Tails</b><small>Plain design</small></span></span>
+        </div>
+        <div class="tools">
+          <button type="button" id="sound" aria-label="Mute coin sound" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z"/><path class="waves" d="M15 8a5.5 5.5 0 0 1 0 8m3.5-11a10 10 0 0 1 0 14"/><path class="quiet" d="m15 9 6 6m-6 0 6-6"/></svg>
+            <span>Mute</span>
+          </button>
+          <button id="protocol-button" type="button" aria-haspopup="dialog"><span aria-hidden="true">i</span>Information sheet</button>
+        </div>
       </div>
     </div>
     <dialog id="protocol" aria-labelledby="trial-name">
-      <form method="dialog"><button type="submit" aria-label="Close protocol">×</button></form>
+      <form method="dialog"><button type="submit" aria-label="Close information sheet">×</button></form>
       <h2 id="trial-name">Study information sheet</h2>
       <dl>
         <dt>Research question</dt><dd>Does contemporary web design improve the likelihood of visitors reading my latest paper?</dd>
-        <dt>Intervention</dt><dd>A modern layout with colour, custom fonts and generous spacing.</dd>
-        <dt>Control</dt><dd>The same content in a layout that would have looked quite at home in 1998.</dd>
-        <dt>Allocation</dt><dd>Talk to the allocation staff outside the research centre in the game. If you agree to take part, you have an equal chance of seeing either design. If you decline or skip the game, you’ll see the modern version. You can switch at any time.</dd>
+        <dt>Why two pages?</dt><dd>To see whether the design makes a difference, I need something to compare it with. The plain page is the <strong>control</strong>. The modern design is the change I’m testing, called the <strong>intervention</strong>. Both pages have the same content.</dd>
+        <dt>Why flip a coin?</dt><dd>If visitors chose their own page, keen readers might prefer one design. Giving everyone a 50/50 chance helps make the groups similar to start with. That’s randomisation.</dd>
+        <dt>What would I compare?</dt><dd>Imagine that 20 in 100 visitors read the paper on the plain page and 30 in 100 read it on the modern page. That’s 10 more readers per 100 visitors. These numbers are made up.</dd>
         <dt>Data collection</dt><dd>None. I have enough data to analyse.</dd>
       </dl>
-      <p>This is a demonstration. The game remembers your sound preference on this device. You can also go straight to <a href="#publications">my papers</a>.</p>
+      <p>This is a demonstration. Skip the toss to open the modern page. You can switch designs at any time or go straight to <a href="#publications">my papers</a>.</p>
     </dialog>
 
     <div id="edition">
       <div class="status wrap dynamic" aria-label="Website edition" tabindex="-1">
         <div class="group" aria-live="polite" aria-atomic="true">
-          <span class="swatch blue"></span><strong id="assignment">Modern design</strong>
-          <p id="edition-note" hidden></p>
+          <span class="swatch blue"></span><strong id="assignment">You are viewing the intervention webpage.</strong>
+          <p id="edition-note"></p>
         </div>
         <div class="swap">
           <button type="button" class="style-switch">View plain version</button>
-          <a class="replay" href="#game">Back to game</a>
+          <a class="replay" href="#start">Back to coin toss</a>
         </div>
       </div>
       <!-- PROFILE -->
