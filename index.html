@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f7f4eb">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/coin.js" defer></script>
+  <script src="assets/coin.js?v=14" defer></script>
   <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -34,14 +34,13 @@
       <div class="spread">
         <div class="lede">
           <h1 tabindex="-1" id="title">A randomised<br>website<span class="stop">.</span></h1>
-          <p class="experiment" data-field="intro">Would more people read my latest paper on a plain webpage or a modern one?</p>
-          <p class="explain">I made two versions to show how an experiment works. Both have the same content. A coin toss decides which design you see.</p>
-          <p class="explain">In a real study, I’d compare the percentage of visitors in each group who read the paper.</p>
+          <p class="experiment" data-field="intro">Would visitors spend longer on my academic website if it had a modern design?</p>
+          <p class="explain">I made two versions of this site, one plain and one modern. Both have the same content. A coin toss decides which one you see.</p>
           <div class="actions">
             <button id="toss" type="button" class="primary">Flip the coin</button>
             <a class="bypass" href="#about">Skip randomisation</a>
           </div>
-          <p class="demo">This is a demo. I don’t track what you read.</p>
+          <p class="demo">Just for fun, I’ve set this up like my favourite kind of study — a randomised trial. I’m not timing you.</p>
         </div>
         <button id="coin" type="button" aria-label="Flip the coin" aria-describedby="coin-guide">
           <canvas width="128" height="112" id="coin-art" aria-hidden="true"></canvas>
@@ -66,13 +65,13 @@
       <form method="dialog"><button type="submit" aria-label="Close information sheet">×</button></form>
       <h2 id="trial-name">Study information sheet</h2>
       <dl>
-        <dt>Research question</dt><dd>Does contemporary web design improve the likelihood of visitors reading my latest paper?</dd>
+        <dt>Research question</dt><dd data-field="intro">Would visitors spend longer on my academic website if it had a modern design?</dd>
         <dt>Why two pages?</dt><dd>To see whether the design makes a difference, I need something to compare it with. The plain page is the <strong>control</strong>. The modern design is the change I’m testing, called the <strong>intervention</strong>. Both pages have the same content.</dd>
-        <dt>Why flip a coin?</dt><dd>If visitors chose their own page, keen readers might prefer one design. Giving everyone a 50/50 chance helps make the groups similar to start with. That’s randomisation.</dd>
-        <dt>What would I compare?</dt><dd>Imagine that 20 in 100 visitors read the paper on the plain page and 30 in 100 read it on the modern page. That’s 10 more readers per 100 visitors. These numbers are made up.</dd>
+        <dt>Why flip a coin?</dt><dd>If visitors chose their own page, people in a hurry might all pick the plain one. Giving everyone a 50/50 chance helps make the groups similar to start with. That’s randomisation.</dd>
+        <dt>What would I compare?</dt><dd>Imagine visitors spent an average of 90 seconds on the plain page and 120 seconds on the modern one. That’s a difference of 30 seconds. I made those numbers up.</dd>
         <dt>Data collection</dt><dd>None. I have enough data to analyse.</dd>
       </dl>
-      <p>This is a demonstration. Skip the toss to open the modern page. You can switch designs at any time or go straight to <a href="#publications">my papers</a>.</p>
+      <p>I’m not timing your visit. Skip the toss to open the modern page. You can switch designs at any time or go straight to <a href="#publications">my papers</a>.</p>
     </dialog>
 
     <div id="edition">

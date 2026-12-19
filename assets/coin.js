@@ -220,7 +220,6 @@ window.Coin = (() => {
     const film=scene(id("coin-art"));
     if(!film)art.hidden=true;
     const audio=sound(id("sound"));
-    const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
     let side=null,last=0,elapsed=0,frameId=0,landed=false;
     const paused=()=>document.hidden||dialog.open;
     function busy(value){
@@ -248,7 +247,6 @@ window.Coin = (() => {
       if(last)elapsed+=Math.min(now-last,80);
       last=now;
       if(!landed){
-        if(!film||reduce.matches)elapsed=film?.finish||0;
         film?.frame(elapsed,side);
         if(!film||elapsed>=film.finish){
           landed=true;
@@ -259,7 +257,7 @@ window.Coin = (() => {
           audio.play();
         }
       }
-      // Leave the result visible long enough to read, even in reduced motion.
+      // Hold the result before opening the page.
       if(landed&&elapsed>=(film?.finish||0)+1550){
         visit(side);
         return;
@@ -274,8 +272,11 @@ window.Coin = (() => {
       // Read once. The same value chooses the face, announcement and webpage.
       side=draw();
       busy(true);
-      button.textContent="Spinning…";
-      result.textContent="Spinning the coin.";
+      // Play only after a deliberate activation of the coin or button.
+      if(film){
+        button.textContent="Spinning…";
+        result.textContent="Spinning the coin.";
+      }
       audio.ready();
       if(film){
         const bounds=art.getBoundingClientRect();
