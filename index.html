@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guy Prochilo, PhD | Statistics and randomised trials</title>
+  <meta name="description" content="Guy Prochilo teaches statistics and runs randomised trials at ISN Psychology in Melbourne. Explore a field guide to interpreting evidence in psychology.">
+  <meta name="theme-color" content="#f7f4eb">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/arcade.js" defer></script>
+  <script src="assets/centre.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="assist skip" href="#about">Skip to profile</a>
+  <header class="mast wrap">
+    <a class="brand" href="#flip" aria-label="Return to the coin">
+      <img src="assets/mark.svg" width="46" height="36" alt="">
+      <span><span data-field="shortName">Guy Prochilo</span><span class="credential">, PhD</span></span>
+    </a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#guide">Field guide</a>
+      <a href="#ideas">Study ideas</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+      <a class="cv" href="cv.pdf" title="Selected CV (PDF, December 2026)" target="_blank" rel="noopener">CV<svg aria-hidden="true"><use href="#doc"/></svg></a>
+    </nav>
+    <button type="button" class="menu dynamic" aria-controls="navigation" aria-expanded="false">Menu</button>
+  </header>
+  <main>
+    <!-- Visitors can go straight to any section. The coin only chooses the stylesheet. -->
+    <div id="flip" class="cover wrap" hidden>
+      <div class="spread">
+        <div class="lede">
+          <h1 tabindex="-1" id="title">A randomised<br>website<span class="stop">.</span></h1>
+          <p data-field="intro">I’m Guy. I teach statistics and run randomised trials. Flip the coin or walk up to my research centre to see which website you get.</p>
+          <div class="choice">
+            <button id="toss" type="button" class="primary">
+              <span>Flip the coin</span>
+            </button>
+            <a class="bypass" href="#about">Skip randomisation</a>
+          </div>
+        </div>
+        <div class="play-space">
+          <section id="game" aria-label="Prochilo’s Research Centre, optional allocation game" hidden>
+            <div class="game-bar">
+              <svg viewBox="0 0 17 13" aria-hidden="true"><path fill="currentColor" d="M2 1h13v2h1v2h1v6h-1v1h-3v-1h-1V9H5v2H4v1H1v-1H0V5h1V3h1z"/><path fill="#181931" d="M4 3h1v2h2v1H5v2H4V6H2V5h2zm9 0h2v2h-2zm-3 2h2v2h-2z"/></svg>
+              <span>Prochilo’s Research Centre</span>
+              <button type="button" id="game-sound" title="Mute sound effects" aria-label="Mute sound effects" aria-pressed="false" hidden>
+                <svg viewBox="0 0 17 14" aria-hidden="true" fill="currentColor">
+                  <path d="M0 5h3V4h1V3h1V2h1V1h2v12H6v-1H5v-1H4v-1H3V9H0Z"/>
+                  <path class="waves" d="M10 4h1v1h1v4h-1v1h-1V8h1V6h-1ZM13 2h1v1h1v2h1v4h-1v2h-1v1h-1v-2h1V4h-1Z"/>
+                  <path class="quiet" d="M10 4h2v1h1v1h1V5h1V4h2v2h-1v1h-1v1h1v1h1v2h-2v-1h-1V9h-1v1h-1v1h-2V9h1V8h1V7h-1V6h-1Z"/>
+                </svg><span>Mute</span>
+              </button>
+            </div>
+            <canvas id="landscape" width="192" height="128" tabindex="0" role="img" aria-label="Step off Melbourne tram 109. Click to walk or chat. Use arrow keys or WASD to move and Enter to talk to a nearby person or go to the allocator. Press 1, 2 or 3 to chat with a visitor, P to meet Pip, B for the tram bell and M to mute."></canvas>
+            <div class="pip-layer">
+              <img id="pip-portrait" src="assets/pip.webp" width="1150" height="1519" alt="">
+              <img id="pip-bite" src="assets/pip-bite.webp" width="1536" height="2048" alt="Pip bites a hand.">
+              <img id="pip-purr" src="assets/pip-purr.webp" width="1536" height="2048" alt="A very close view of Pip’s green eye and pink nose.">
+              <button type="button" id="meet-pip" aria-label="Meet Pip, Dr Prochilo’s cat" title="Meet Pip" aria-keyshortcuts="P 4"></button>
+            </div>
+            <audio id="tram-audio" src="assets/tram.wav" preload="auto" hidden></audio>
+            <span class="assist" role="status" id="game-note"></span>
+            <div class="pad" id="pad">
+              <span class="on-key">Click to walk or chat <kbd>← ↑ ↓ →</kbd></span>
+              <span class="on-tap">Tap to walk or chat</span>
+              <button type="button" id="advance">Walk up</button>
+            </div>
+            <div id="coin-result" role="status" hidden></div>
+            <div id="story" class="story" hidden>
+              <div role="status" aria-atomic="true">
+                <strong id="voice"></strong>
+                <p id="speech"></p>
+              </div>
+              <div class="answers">
+                <button type="button" id="accept"></button>
+                <button type="button" id="decline">No thanks</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="key">
+        <div><span class="swatch blue"></span><strong>Heads</strong><span class="condition">Intervention</span></div>
+        <div><span class="swatch red"></span><strong>Tails</strong><span class="condition">Waitlist control</span></div>
+        <button id="protocol-button" type="button" aria-haspopup="dialog"><span aria-hidden="true">i</span>Information sheet</button>
+      </div>
+    </div>
+    <dialog id="protocol" aria-labelledby="trial-name">
+      <form method="dialog"><button type="submit" aria-label="Close protocol">×</button></form>
+      <h2 id="trial-name">Study information sheet</h2>
+      <dl>
+        <dt>Question</dt><dd>Does good typography help you find my email address?</dd>
+        <dt>Allocation</dt><dd>Flip the coin yourself or meet the independent allocator at the research centre. Both routes use the same 1:1 draw. Heads gives you the designed edition. Tails puts you on the waitlist for its stylesheet.</dd>
+        <dt>Your choice</dt><dd>If you decline, the allocator gives you access to the designed edition without entering you in the study.</dd>
+        <dt>Follow-up</dt><dd>Entirely up to you. Both editions have the same content. Switch at any time or head straight to <a href="#contact">my email address</a>.</dd>
+      </dl>
+      <p>This is a demonstration. The coin runs in your browser. I don’t record your allocation or measure what you do next. The game remembers your sound preference on this device.</p>
+    </dialog>
+
+    <div id="edition">
+      <div class="status wrap dynamic" aria-label="Website edition" tabindex="-1">
+        <div class="group">
+          <span class="swatch blue"></span><strong id="assignment" aria-live="polite">Designed edition</strong>
+          <span class="wait-note">All the content is here. You’re waiting for the CSS.</span>
+        </div>
+        <div class="swap">
+          <button type="button" class="style-switch">View waitlist</button>
+          <a class="replay" href="#flip">Flip again</a>
+        </div>
+      </div>
+      <!-- PROFILE -->
+      <section id="about" class="profile wrap" aria-labelledby="name" tabindex="-1">
+        <figure class="portrait"><img src="portrait.webp" alt="Guy Prochilo" width="460" height="460"></figure>
+        <div class="intro">
+          <p class="rubric"><a data-link="institution" href="https://www.isn.edu.au/guy-procholio-profile" data-field="institution">ISN Psychology</a> <span aria-hidden="true">/</span> <span data-field="location">Melbourne, Australia</span></p>
+          <div class="name-block">
+            <h1 id="name" data-field="name">Guy Prochilo</h1>
+            <a id="pronounce" href="name.mp3" aria-label="Hear my name" title="Hear my name">
+              <svg aria-hidden="true"><use href="#speaker"/></svg>
+            </a>
+            <audio id="recording" preload="none" src="name.mp3"></audio>
+          </div>
+          <p class="role" data-field="role">Lecturer in Psychology and Honours Course Coordinator</p>
+          <p class="bio" data-field="bio">I teach statistics and design randomised trials of digital mental health interventions. When two groups look much the same, how much of a difference can we actually rule out?</p>
+          <div class="profiles">
+            <a data-link="email" href="mailto:gprochilo@isn.edu.au">Email</a>
+            <a data-link="scholar" href="https://scholar.google.com.au/citations?user=WlrfCXoAAAAJ&amp;hl=en">Google Scholar</a>
+            <a data-link="github" href="https://github.com/gprochilo">GitHub</a>
+            <a data-link="orcid" href="https://orcid.org/0000-0002-1544-3694">ORCID</a>
+          </div>
+        </div>
+
+      </section>
+      <section id="guide" aria-labelledby="guide-heading" tabindex="-1">
+        <div class="guide-head">
+          <div class="wrap">
+            <h2 id="guide-heading">A field guide to <br>questionable conclusions<span class="stop">.</span></h2>
+          </div>
+        </div>
+        <div class="wrap essay">
+          <div class="opening">
+            <p class="rubric">Mindfulness &amp; equivalence</p>
+            <h3 data-field="question">We found no statistically significant difference. Now what?</h3>
+            <p data-field="trial">We compared an online mindfulness course with a waitlist for Australian tertiary students. We didn’t find a statistically significant difference between the groups. Could we rule out effects large enough to matter? I used equivalence testing to ask that second question.</p>
+            <p><a href="#manuscript" data-field="paperLink">Manuscript under review</a></p>
+          </div>
+          <figure class="exercise" aria-labelledby="chart-title">
+            <p class="rubric">Illustrative data only</p>
+            <h4 id="chart-title">Same estimate, different precision</h4>
+            <p>Imagine we agree in advance that a one-point difference matters. The estimate stays at +0.2 points. Try tightening the interval.</p>
+            <div class="plot" aria-hidden="true">
+              <div class="bounds"></div><span class="zero"></span>
+              <div class="ci"><span></span></div>
+              <div class="ticks"><span>−3</span><span>−2</span><b>−1</b><span>0</span><b>+1</b><span>+2</span><span>+3</span></div>
+            </div>
+            <div class="readout">90% confidence interval <output for="precision" id="endpoints">[−2.0, +2.4]</output></div>
+            <div class="controls dynamic">
+              <input id="precision" type="range" min="0" max="17" step="1" value="0" aria-label="Estimate precision" aria-describedby="conclusion">
+              <div><button type="button" data-width="0">Less precise</button><button type="button" data-width="17">More precise</button></div>
+            </div>
+            <p id="conclusion" role="status">Inconclusive. The interval includes zero and extends beyond the equivalence bounds of −1 and +1.</p>
+            <details class="note">
+              <summary>Why a 90% interval?</summary>
+              <p>For two one-sided equivalence tests at the 5% level, the whole 90% confidence interval must sit inside the chosen bounds. Here, both the wide interval [−2.0, +2.4] and the narrow interval [−0.3, +0.7] include zero. Only the narrow one establishes equivalence within a point.</p>
+              <p>These numbers are invented for teaching. <a href="https://doi.org/10.1177/2515245918770963">Read the tutorial by Lakens, Scheel and Isager</a>.</p>
+            </details>
+          </figure>
+        </div>
+        <div class="wrap stories">
+          <details id="apps">
+            <summary><span class="rubric">Trial design</span><span data-field="q1">What happens when you put a chatbot in a trial?</span></summary>
+            <div>
+              <p data-field="a1">A mindfulness app gives you an exercise to follow. A chatbot asks what’s on your mind. How do you compare the two when people can use them so differently?</p>
+              <p data-field="b1">A doctoral student and I completed a six-week trial comparing Smiling Mind, the conversational AI app Pi and a waitlist in Australian adults. We measured anxiety, wellbeing and perceived stress, and tracked adherence each week. That gives us a way to describe what taking part actually involved for each group.</p>
+              <p class="rubric">Trial registration ACTRN12624001320549</p>
+            </div>
+          </details>
+          <details id="software">
+            <summary><span class="rubric">Open science</span><span data-field="q2">Should students have to pay to rerun their own analyses?</span></summary>
+            <div>
+              <p data-field="a2">Imagine trying to revise a paper from your Honours thesis a year after graduating. You have the data and the analysis file. Your university software licence has expired.</p>
+              <p data-field="b2">I moved our Honours research methods teaching from SPSS to jamovi, an open-source statistics package. Graduates can still run the software when a reviewer asks them to check a result.</p>
+              <a href="https://www.jamovi.org/">Explore jamovi</a>
+            </div>
+          </details>
+          <details id="accreditation">
+            <summary><span class="rubric">Accreditation</span><span data-field="q3">How do you know a psychology degree teaches what it promises?</span></summary>
+            <div>
+              <p data-field="a3">Take informed consent. A student might be able to define it on paper. Can they explain it to a person sitting across from them? A roleplay gives us different evidence.</p>
+              <p data-field="b3">I led the APAC reaccreditation of ISN Psychology’s Bachelor of Psychological Science (Honours), securing accreditation through 2031. I revised six course learning outcomes and mapped them to teaching and assessment across all six units. The assessment map became a template for other programs.</p>
+            </div>
+          </details>
+          <details id="supervision">
+            <summary><span class="rubric">Supervision</span><span data-field="q4">How do you teach someone to become a researcher?</span></summary>
+            <div>
+              <p data-field="a4">Give them a real decision to make. For example, should we measure the change in each person’s symptom score, or count how many people cross a particular threshold? The same data can answer both questions. The answers mean different things.</p>
+              <p data-field="b4">My students work on trial design, recruitment, data collection and analysis. They learn to justify their decisions and report the uncertainty around their estimates. From November 2025 to November 2026, 16 Honours students and one doctoral student submitted theses under my supervision.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="ideas" aria-labelledby="ideas-heading" tabindex="-1">
+        <div class="wrap idea-inner">
+          <div class="idea-head">
+            <p class="rubric">Study ideas</p>
+            <h2 id="ideas-heading">Thesis roulette<span class="stop">.</span></h2>
+            <p>One click gets you a working title. The literature review is still yours.</p>
+          </div>
+          <div class="generator">
+            <p class="idea-title" id="idea-title" aria-live="polite" aria-atomic="true">The effect of <button type="button" data-term="intervention">worked examples</button> versus <button type="button" data-term="comparison">independent practice</button> on <button type="button" data-term="outcome">statistical reasoning</button> in <button type="button" data-term="population">psychology undergraduates</button> — a<span id="article-n"></span> <button type="button" data-term="design">pragmatic</button> randomised controlled trial with a <button type="button" data-term="followup">6-week</button> follow-up</p>
+            <div class="dynamic">
+              <p class="instructions">Select an underlined phrase to lock it for the next draw. Select it again to release it.</p>
+              <div class="idea-buttons">
+                <button type="button" id="draw" class="primary">
+                  <svg viewBox="0 0 26 26" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <rect x="3" y="3" width="20" height="20" rx="3" transform="rotate(-8 13 13)"/>
+                    <g fill="currentColor" stroke="none"><circle cx="7.2" cy="8.5" r="1.6"/><circle cx="17.4" cy="7.1" r="1.6"/><circle cx="13" cy="13" r="1.6"/><circle cx="8.6" cy="18.8" r="1.6"/><circle cx="18.8" cy="17.4" r="1.6"/></g>
+                  </svg>Randomise a study
+                </button>
+                <button type="button" id="copy-title">Copy title</button>
+                <button type="button" id="unlock" hidden>Unlock all</button>
+              </div>
+              <p id="idea-status" role="status">These are hypothetical studies.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="publications" class="wrap works" aria-labelledby="papers-title" tabindex="-1">
+        <div class="section-head">
+          <h2 id="papers-title">Papers<span class="stop">.</span></h2>
+          <a data-link="scholar" href="https://scholar.google.com.au/citations?user=WlrfCXoAAAAJ&amp;hl=en">Google Scholar</a>
+        </div>
+        <div class="pending" id="manuscript" tabindex="-1">
+          <span class="rubric" data-field="paperStatus">Under review</span>
+          <div><h3 data-field="paperName">A pragmatic randomized trial of an online mindfulness course for stress and wellbeing in Australian tertiary students</h3>
+            <p data-field="journalName">Mental Health and Prevention</p>
+          </div>
+          <a href="#guide" class="paper-note">Field guide</a>
+        </div>
+        <div id="publication-list">
+          <article>
+            <span class="year">2021</span>
+            <div class="entry">
+              <h3><a href="https://doi.org/10.1186/s40814-020-00751-6">A 16-week aerobic exercise and mindfulness-based intervention on chronic psychosocial stress: a pilot and feasibility study</a></h3>
+              <p class="authors">G. A. Prochilo, R. J. S. Costa, C. Hassed, R. Chambers &amp; P. Molenberghs</p>
+              <p class="journal">Pilot and Feasibility Studies, 7, 64</p>
+            </div>
+            <div class="resources">
+              <a class="paper" href="https://doi.org/10.1186/s40814-020-00751-6"><svg aria-hidden="true"><use href="#doc"/></svg>Article</a>
+              <a class="code" href="https://github.com/gprochilo/stress_trial"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
+            </div>
+          </article>
+          <article>
+            <span class="year">2019</span>
+            <div class="entry">
+              <h3><a href="https://doi.org/10.15626/MP.2018.935">An extended commentary on post-publication peer review in organizational neuroscience</a></h3>
+              <p class="authors">G. A. Prochilo, W. R. Louis, S. Bode, H. Zacher &amp; P. Molenberghs</p>
+              <p class="journal">Meta-Psychology, 3</p>
+            </div>
+            <div class="resources">
+              <a class="paper" href="https://doi.org/10.15626/MP.2018.935"><svg aria-hidden="true"><use href="#doc"/></svg>Article</a>
+              <a class="code" href="https://github.com/gprochilo/org_neuro_com"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
+            </div>
+          </article>
+          <article>
+            <span class="year">2017</span>
+            <div class="entry">
+              <h3><a href="https://doi.org/10.1177/0149206314565242">The neuroscience of inspirational leadership: the importance of collective-oriented language and shared group membership</a></h3>
+              <p class="authors">P. Molenberghs, G. Prochilo, N. K. Steffens, H. Zacher &amp; S. A. Haslam</p>
+              <p class="journal">Journal of Management, 43(7), 2168–2194</p>
+            </div>
+            <div class="resources">
+              <a class="paper" href="https://doi.org/10.1177/0149206314565242"><svg aria-hidden="true"><use href="#doc"/></svg>Article</a>
+              <a class="code" hidden><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="contact" tabindex="-1" aria-labelledby="contact-title">
+        <div class="wrap">
+          <h2 id="contact-title">Contact<span class="stop">.</span></h2>
+          <p data-field="contactText">For research, teaching and supervision enquiries</p>
+          <div class="address"><a data-link="email" href="mailto:gprochilo@isn.edu.au" data-field="email">gprochilo@isn.edu.au</a>
+            <button class="copy" type="button" aria-label="Copy email address" title="Copy email address" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            <span role="status" class="feedback"></span>
+          </div>
+          <div class="profiles">
+            <a data-link="institution" href="https://www.isn.edu.au/guy-procholio-profile">ISN staff profile</a>
+            <a data-link="linkedin" href="https://www.linkedin.com/in/guyprochilo/">LinkedIn</a>
+            <a href="cv.pdf" target="_blank" rel="noopener">Selected CV (PDF, <span data-field="cvDate">December 2026</span>)</a>
+          </div>
+          <footer>
+            <span>© <span data-field="shortName">Guy Prochilo</span></span>
+            <button type="button" class="style-switch dynamic">View waitlist</button>
+            <a href="#about">Back to top</a>
+          </footer>
+        </div>
+      </section>
+    </div>
+  </main>
+  <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM15 8a5.5 5.5 0 0 1 0 8M18 4.6a10 10 0 0 1 0 14.8"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M13.5 2.25H6A1.8 1.8 0 0 0 4.25 4v16A1.8 1.8 0 0 0 6 21.75h12A1.8 1.8 0 0 0 19.75 20V8.5Zm0 0V8.5h6.25M8 13h8m-8 4h5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .65a11.63 11.63 0 0 0-3.68 22.66c.58.11.79-.25.79-.56v-2.17c-3.25.69-3.94-1.38-3.94-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.05-.72.08-.7.08-.7 1.17.09 1.79 1.21 1.79 1.21 1.04 1.77 2.73 1.26 3.4.96.11-.74.41-1.25.75-1.54-2.6-.29-5.32-1.3-5.32-5.74 0-1.28.46-2.31 1.2-3.13-.13-.29-.51-1.48.11-3.08 0 0 .98-.31 3.21 1.2a11.3 11.3 0 0 1 5.83 0c2.23-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.13 3.08.74.82 1.19 1.85 1.19 3.13 0 4.46-2.74 5.44-5.34 5.73.42.36.8 1.08.8 2.17v3.17c0 .31.21.67.8.56A11.63 11.63 0 0 0 12 .65Z"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="13" rx="2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v10A1.5 1.5 0 0 0 4 15.5h1"/></symbol>
+  </svg>
+</body>
+</html>
