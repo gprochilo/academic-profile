@@ -193,19 +193,24 @@ window.ResearchCentre = (() => {
     "KKKKKKKKKKKKK"
   ];
 
+  // Use one sprite definition for the inline directions and the game.
+  function stamp(ctx,rows,x,y,mirror=false){
+    rows.forEach((row,j)=>{
+      for(let i=0;i<row.length;i++){
+        const c=row[i];
+        if(c===".")continue;
+        ctx.fillStyle=colours[c];
+        ctx.fillRect(x+(mirror?row.length-1-i:i),y+j,1,1);
+      }
+    });
+  }
+
   function artist(ctx) {
     function box(c,x,y,w=1,h=1){
       ctx.fillStyle=colours[c];
       ctx.fillRect(x,y,w,h);
     }
-    function pixels(rows,x,y,mirror=false){
-      rows.forEach((row,j)=>{
-        for(let i=0;i<row.length;i++){
-          const c=row[i];
-          if(c!==".")box(c,x+(mirror?row.length-1-i:i),y+j);
-        }
-      });
-    }
+    const pixels=(rows,x,y,mirror)=>stamp(ctx,rows,x,y,mirror);
     const alphabet={
       "!":["1","1","1","1","1","0","1"],
       D:["1110","1001","1001","1001","1001","1001","1110"],
@@ -305,7 +310,7 @@ window.ResearchCentre = (() => {
       box("K",95,3,2,9);
       box("R",97,3,9,5);
     }
-    return (x,y,direction,step,phase,ring=false,still=false) => {
+    return (x,y,direction,step,phase,ring=false,still=false,pipDots=0) => {
       x=Math.round(x);y=Math.round(y);
       campus(ring);
       box("T",104,47,11,1);
@@ -314,7 +319,7 @@ window.ResearchCentre = (() => {
       for(const person of visitors){
         if(person.cat){
           // The photo takes Pip's place only during his own conversation.
-          if(["greet","bite","purr"].includes(phase))continue;
+          if(["greet","thinking","bite","purr"].includes(phase))continue;
           box("S",person.x-4,person.y,15,1);
           pixels(person.sprite,person.x-6,person.y-person.sprite.length);
           if(phase==="walk"&&Math.hypot(person.x-x,person.y-y)>19)pixels(chatBubble,person.x-6,person.y-30);
@@ -334,6 +339,17 @@ window.ResearchCentre = (() => {
       box("K",x-4,y-3,3,3-(stride===1?2:0));
       box("K",x+2,y-3,3,3-(stride===-1?2:0));
       pixels(pose,x-6,top,direction==="left");
+      if(phase==="thinking"){
+        // Large four-dot speech bubble just to the left of Pip's photograph.
+        box("K",60,49,36,20);
+        box("K",58,51,40,16);
+        box("K",82,69,10,2);
+        box("K",86,71,6,2);
+        box("W",60,51,36,16);
+        box("W",84,67,6,2);
+        box("W",88,69,2,2);
+        for(let i=0;i<pipDots;i++)box("K",64+8*i,57,4,4);
+      }
       if(phase==="receipt"){
         for(const dx of [-8,6]){
           box("K",x+dx,top+4,3,8);
@@ -389,15 +405,17 @@ window.ResearchCentre = (() => {
     return waypoints;
   }
 
-  function mount({draw,onReceipt,visit}){
+  function mount({draw,visit}){
     const id=name=>document.getElementById(name);
     const game=id("game"),scene=id("landscape"),pad=id("pad");
     const story=id("story"),accept=id("accept"),decline=id("decline");
     const ctx=scene.getContext?.("2d");
     if(!ctx)return null;
+    const icon=id("allocator-icon").getContext?.("2d");
+    if(icon)stamp(icon,allocator,0,0);
     const paint=artist(ctx);
     const sound=window.Arcade.sound(id("game-sound"),id("tram-audio"));
-    const result=id("coin-result"), advance=id("advance");
+    const advance=id("advance");
     const pip=visitors.find(v=>v.cat);
     const reduce=matchMedia("(prefers-reduced-motion: reduce)");
     const keys=new Set();
@@ -407,12 +425,14 @@ window.ResearchCentre = (() => {
     };
     let pos,facing,phase,destination,route,action,travelled,frame,last,delay;
     let bellTimer=0,ringing=false;
+    const dotDelay=400;
+    let pipTimer=0,pipDots=0;
     function neighbour(){
       return visitors.find(person=>distance(person,pos)<=19);
     }
     function render(moving=false){
       const step=moving?Math.floor(travelled/3.7)%4:0;
-      paint(pos.x,pos.y,facing,step,phase,ringing,reduce.matches);
+      paint(pos.x,pos.y,facing,step,phase,ringing,reduce.matches,pipDots);
     }
     function stopMoving(){
       keys.clear();
@@ -422,12 +442,12 @@ window.ResearchCentre = (() => {
       action="";
     }
     function resumeWalking(){
+      clearTimeout(pipTimer);
+      pipTimer=pipDots=0;
       phase="walk";
       game.dataset.pip="map";
       game.classList.remove("talking");
       game.classList.remove("chat-high");
-      game.classList.remove("tossing");
-      result.hidden=true;
       game.classList.remove("assigned");
       story.hidden=true;
       pad.inert=false;
@@ -460,10 +480,10 @@ window.ResearchCentre = (() => {
       }
       render();
     }
-    function message(next,title,body,yes,no){
+    function message(next,title,body,yes,no,focusTarget=accept){
       stopMoving();
       phase=next;
-      game.dataset.pip=["greet","bite","purr"].includes(next)?next:"off";
+      game.dataset.pip=["greet","thinking","bite","purr"].includes(next)?next:"off";
       render();
       pad.inert=true;
       game.classList.add("talking");
@@ -476,7 +496,7 @@ window.ResearchCentre = (() => {
       decline.hidden=!no;
       story.hidden=false;
       scene.tabIndex=-1;
-      accept.focus({preventScroll:true});
+      focusTarget?.focus({preventScroll:true});
       scene.setAttribute("aria-hidden","true");
     }
     function ask(){
@@ -497,23 +517,38 @@ window.ResearchCentre = (() => {
       scene.focus({preventScroll:true});
       render();
     }
-    // A new, independent 1:1 reaction each time. This never calls the study draw.
+    // Show the neutral portrait between draws, even for two identical outcomes.
     function petPip(){
+      pipDots=0;
+      message("thinking","Pip is considering your request.","","","",story);
+      showNextDot();
+    }
+    function showNextDot(){
+      pipTimer=0;
+      if(phase!=="thinking"||document.hidden||id("protocol").open)return;
+      if(pipDots<4){
+        pipDots++;
+        render();
+        pipTimer=setTimeout(showNextDot,dotDelay);
+        return;
+      }
+      // One independent 50/50 reaction per completed pet. Never draw a study arm.
+      pipDots=0;
       const bite=Math.random()<.5;
-      message(bite?"bite":"purr",bite?"Argggh!":"Purrr – Pip approves.","","Keep walking","Pet again");
+      const restoreFocus=document.activeElement===story?accept:null;
+      message(bite?"bite":"purr",bite?"Argggh!":"Purrr – Pip approves.","","Keep walking","Pet again",restoreFocus);
     }
     function agree(){
       if(phase==="greet"){petPip();return}
       if(["chat","bite","purr"].includes(phase)){backToMap();return}
       if(destination){visit(destination);return}
       if(phase!=="consent")return;
-      destination=draw()==="heads"?"intervention":"waitlist";
-      const name=destination==="intervention"?"Intervention":"Waitlist control";
+      destination=draw();
+      const name=destination==="intervention"?"Intervention (modern design)":"Control (plain design)";
       facing="down";
       message("receipt","You’ve been randomized to: "+name+".",
         "IT'S DANGEROUS TO GO ALONE! TAKE THIS.","Enter site");
       sound.play("award");
-      onReceipt(true);
     }
     function finish(){
       const done=action;
@@ -530,31 +565,6 @@ window.ResearchCentre = (() => {
       render();
     }
 
-    // One draw drives both the last sprite frame and the edition we open.
-    function toss(outcome,landed){
-      reset(false);
-      phase="toss";
-      game.classList.add("tossing");
-      pad.inert=true;
-      scene.tabIndex=-1;
-      scene.setAttribute("aria-hidden","true");
-      result.hidden=false;
-      result.textContent="Flipping…";
-      sound.ready();
-      let startTime;
-      function spin(time){
-        if(phase!=="toss")return;
-        if(startTime===undefined)startTime=time;
-        const t=reduce.matches?1:Math.min(1,(time-startTime)/1150);
-        window.Arcade.token(ctx,outcome,t);
-        if(t<1){frame=requestAnimationFrame(spin);return}
-        frame=0;
-        result.textContent=outcome==="heads"?"Heads · Intervention":"Tails · Waitlist control";
-        sound.play("award");
-        landed();
-      }
-      frame=requestAnimationFrame(spin);
-    }
     function tick(now){
       frame=0;
       if(phase!=="walk")return;
@@ -640,15 +650,14 @@ window.ResearchCentre = (() => {
       if(phase!=="consent")return;
       destination="about";
       message("declined","Independent allocator",
-        "I’ll give you access to the intervention. You won’t be part of the study.","Enter site");
-      onReceipt(false);
+        "I’ll give you the modern design (the intervention). You won’t be part of the study.","Enter site");
     });
     window.addEventListener("keydown",event=>{
       if(phase==="off"||event.altKey||event.metaKey||event.ctrlKey||id("protocol").open)return;
       if(event.repeat&&(event.key==="Enter"||event.key===" ")&&game.contains(event.target)){
         event.preventDefault();return;
       }
-      if(["chat","greet","bite","purr"].includes(phase)&&event.key==="Escape"){event.preventDefault();backToMap();return}
+      if(["chat","greet","thinking","bite","purr"].includes(phase)&&event.key==="Escape"){event.preventDefault();backToMap();return}
       if(event.key.toLowerCase()==="m"&&game.contains(event.target)&&!event.repeat){
         event.preventDefault();id("game-sound").click();return;
       }
@@ -680,6 +689,11 @@ window.ResearchCentre = (() => {
     window.addEventListener("keyup",event=>keys.delete(event.key.toLowerCase()));
     // Preserve the pending walk if the visitor checks the protocol or changes tabs.
     function suspend(){
+      if(phase==="thinking"){
+        clearTimeout(pipTimer);
+        pipTimer=0;
+        return;
+      }
       if(phase!=="walk")return;
       keys.clear();
       cancelAnimationFrame(frame);
@@ -687,13 +701,16 @@ window.ResearchCentre = (() => {
       render();
     }
     function resume(){
+      if(phase==="thinking"&&!pipTimer&&!document.hidden&&!id("protocol").open){
+        pipTimer=setTimeout(showNextDot,dotDelay);
+      }
       if(phase==="walk"&&route.length)run();
     }
     window.addEventListener("blur",()=>keys.clear());
     document.addEventListener("visibilitychange",()=>document.hidden?suspend():resume());
     id("protocol-button").addEventListener("click",suspend);
     id("protocol").addEventListener("close",resume);
-    return {reset,toss,get destination(){return destination}};
+    return {reset};
   }
   return {mount};
 })();

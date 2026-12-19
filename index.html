@@ -15,7 +15,7 @@
 <body>
   <a class="assist skip" href="#about">Skip to profile</a>
   <header class="mast wrap">
-    <a class="brand" href="#flip" aria-label="Return to the coin">
+    <a class="brand" href="#start" aria-label="Return to the start">
       <img src="assets/mark.svg" width="46" height="36" alt="">
       <span><span data-field="shortName">Guy Prochilo</span><span class="credential">, PhD</span></span>
     </a>
@@ -30,18 +30,14 @@
     <button type="button" class="menu dynamic" aria-controls="navigation" aria-expanded="false">Menu</button>
   </header>
   <main>
-    <!-- Visitors can go straight to any section. The coin only chooses the stylesheet. -->
-    <div id="flip" class="cover wrap" hidden>
+    <!-- The game changes only the layout. All sections are also reachable directly. -->
+    <div id="start" class="cover wrap" hidden>
       <div class="spread">
         <div class="lede">
           <h1 tabindex="-1" id="title">A randomised<br>website<span class="stop">.</span></h1>
-          <p data-field="intro">I’m Guy. I teach statistics and run randomised trials. Flip the coin or walk up to my research centre to see which website you get.</p>
-          <div class="choice">
-            <button id="toss" type="button" class="primary">
-              <span>Flip the coin</span>
-            </button>
-            <a class="bypass" href="#about">Skip randomisation</a>
-          </div>
+          <p data-field="intro">I’m Guy. I teach statistics and run randomised trials. I’ve made two versions of this site.</p>
+          <p class="directions">Which one will you get? Talk to the <span class="staff">allocation staff <span aria-hidden="true">(<canvas id="allocator-icon" width="13" height="16"></canvas>)</span></span> in the game window <span class="beside">on the right</span><span class="above">above</span>. Tap around and see what else you can find.</p>
+          <a class="bypass" href="#about">Skip randomisation</a>
         </div>
         <div class="play-space">
           <section id="game" aria-label="Prochilo’s Research Centre, optional allocation game" hidden>
@@ -68,10 +64,9 @@
             <div class="pad" id="pad">
               <span class="on-key">Click to walk or chat <kbd>← ↑ ↓ →</kbd></span>
               <span class="on-tap">Tap to walk or chat</span>
-              <button type="button" id="advance">Walk up</button>
+              <button type="button" id="advance" aria-label="Walk up to the allocation staff">Walk up</button>
             </div>
-            <div id="coin-result" role="status" hidden></div>
-            <div id="story" class="story" hidden>
+            <div id="story" class="story" tabindex="-1" hidden>
               <div role="status" aria-atomic="true">
                 <strong id="voice"></strong>
                 <p id="speech"></p>
@@ -85,8 +80,8 @@
         </div>
       </div>
       <div class="key">
-        <div><span class="swatch blue"></span><strong>Heads</strong><span class="condition">Intervention</span></div>
-        <div><span class="swatch red"></span><strong>Tails</strong><span class="condition">Waitlist control</span></div>
+        <div><span class="swatch blue"></span><span class="condition">Intervention <small>Modern design</small></span></div>
+        <div><span class="swatch red"></span><span class="condition">Control <small>Plain design</small></span></div>
         <button id="protocol-button" type="button" aria-haspopup="dialog"><span aria-hidden="true">i</span>Information sheet</button>
       </div>
     </div>
@@ -94,23 +89,24 @@
       <form method="dialog"><button type="submit" aria-label="Close protocol">×</button></form>
       <h2 id="trial-name">Study information sheet</h2>
       <dl>
-        <dt>Question</dt><dd>Does good typography help you find my email address?</dd>
-        <dt>Allocation</dt><dd>Flip the coin yourself or meet the independent allocator at the research centre. Both routes use the same 1:1 draw. Heads gives you the designed edition. Tails puts you on the waitlist for its stylesheet.</dd>
-        <dt>Your choice</dt><dd>If you decline, the allocator gives you access to the designed edition without entering you in the study.</dd>
-        <dt>Follow-up</dt><dd>Entirely up to you. Both editions have the same content. Switch at any time or head straight to <a href="#contact">my email address</a>.</dd>
+        <dt>Research question</dt><dd>Does contemporary web design improve the likelihood of visitors reading my latest paper?</dd>
+        <dt>Intervention</dt><dd>A modern layout with colour, custom fonts and generous spacing.</dd>
+        <dt>Control</dt><dd>The same content in a layout that would have looked quite at home in 1998.</dd>
+        <dt>Allocation</dt><dd>Talk to the allocation staff outside the research centre in the game. If you agree to take part, you have an equal chance of seeing either design. If you decline or skip the game, you’ll see the modern version. You can switch at any time.</dd>
+        <dt>Data collection</dt><dd>None. I have enough data to analyse.</dd>
       </dl>
-      <p>This is a demonstration. The coin runs in your browser. I don’t record your allocation or measure what you do next. The game remembers your sound preference on this device.</p>
+      <p>This is a demonstration. The game remembers your sound preference on this device. You can also go straight to <a href="#publications">my papers</a>.</p>
     </dialog>
 
     <div id="edition">
       <div class="status wrap dynamic" aria-label="Website edition" tabindex="-1">
-        <div class="group">
-          <span class="swatch blue"></span><strong id="assignment" aria-live="polite">Designed edition</strong>
-          <span class="wait-note">All the content is here. You’re waiting for the CSS.</span>
+        <div class="group" aria-live="polite" aria-atomic="true">
+          <span class="swatch blue"></span><strong id="assignment">Modern design</strong>
+          <p id="edition-note" hidden></p>
         </div>
         <div class="swap">
-          <button type="button" class="style-switch">View waitlist</button>
-          <a class="replay" href="#flip">Flip again</a>
+          <button type="button" class="style-switch">View plain version</button>
+          <a class="replay" href="#game">Back to game</a>
         </div>
       </div>
       <!-- PROFILE -->
@@ -296,7 +292,7 @@
           </div>
           <footer>
             <span>© <span data-field="shortName">Guy Prochilo</span></span>
-            <button type="button" class="style-switch dynamic">View waitlist</button>
+            <button type="button" class="style-switch dynamic">View plain version</button>
             <a href="#about">Back to top</a>
           </footer>
         </div>

@@ -17,11 +17,11 @@ img{display:block;max-width:100%;height:auto}
 .symbols{position:absolute;pointer-events:none;width:0;height:0}
 :focus-visible{outline:3px solid #cf4214;outline-offset:5px}
 [tabindex="-1"]:focus{outline:0}
-[hidden],.menu,.wait-note,body:not(.ready) .dynamic{display:none!important}
+[hidden],.menu,body:not(.ready) .dynamic{display:none!important}
 .assist{position:absolute;left:-10000px;top:0}
 .skip:focus{left:1rem;top:1rem;z-index:100;background:white;padding:.5rem}
 .wrap{margin-inline:auto;width:min(87.2%,82rem)}
-.mast,.brand,nav,.cv,.choice,.primary,.key,.key>div,.key button,.status,.swap,.group,.profiles,.name-block,.section-head,.resources,.resources a,.address,footer{display:flex;align-items:center}
+.mast,.brand,nav,.cv,.primary,.key,.key>div,.key button,.status,.swap,.group,.profiles,.name-block,.section-head,.resources,.resources a,.address,footer{display:flex;align-items:center}
 .mast{min-height:var(--head);justify-content:space-between;border-bottom:var(--rule);position:relative;z-index:6}
 .brand{gap:.72rem;letter-spacing:-.048em;text-decoration:none;font:700 1.45rem/1.1 DM,Arial,sans-serif;white-space:nowrap}
 .brand img{width:2.6rem;margin-top:-.18rem}
@@ -37,18 +37,21 @@ nav a:hover,nav a[aria-current]{text-decoration:underline;text-underline-offset:
 .spread{display:grid;grid-template-columns:54.5% 44%;justify-content:space-between;align-items:center;padding-block:clamp(3.3rem,7vh,6.8rem)}
 .lede{position:relative;z-index:1}
 .lede h1{font-size:clamp(3.7rem,7.65vw,7.1rem);line-height:.945;letter-spacing:-.069em;margin-left:-.04em;color:var(--blue);font-kerning:normal}
-.lede p{font-size:clamp(1.15rem,1.66vw,1.5rem);letter-spacing:-.017em;line-height:1.46;max-width:23em;width:92%;margin:clamp(1.6rem,2.4vw,2.4rem) 0 clamp(1.75rem,2.55vw,2.7rem);text-wrap:pretty}
-.choice{gap:1.9rem;flex-wrap:wrap}
+.lede p{font-size:clamp(1.15rem,1.66vw,1.5rem);letter-spacing:-.017em;line-height:1.46;max-width:24em;width:92%;margin-top:clamp(1.6rem,2.4vw,2.4rem);text-wrap:pretty}
+.lede p+p{margin-top:.68em}
+.staff{white-space:nowrap}
+#allocator-icon{width:auto;height:1.5em;vertical-align:-.4em;image-rendering:pixelated}
+.above{display:none}
 .primary{background:var(--blue);color:#fff;padding:.95rem 1.65rem;line-height:1.4;gap:.65rem;font-size:1.125rem;font-weight:700;letter-spacing:-.015em;border-radius:2px;transition:background .18s,transform .18s}
 .primary:not(:disabled):hover{background:#10259e;transform:translateY(-2px)}
 .primary:not(:disabled):active{transform:translateY(1px)}
 .primary svg{width:1.55rem;height:1.55rem}
-.bypass{font-size:1rem;text-decoration-thickness:1px;text-underline-offset:.28rem}
+.bypass{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:.85rem;font-size:1rem;text-decoration-thickness:1px;text-underline-offset:.28rem}
 .key{border-top:var(--rule);min-height:clamp(5.5rem,9vw,8.3rem);gap:clamp(2.25rem,5vw,5rem)}
 .key>div{gap:.8rem}
-.key strong,.rubric,.group,.year,dt{font:400 .89rem/1.4 var(--mono);letter-spacing:.055em;text-transform:uppercase}
-.key strong{font-weight:400;color:var(--ink)}
-.key .condition{font-size:1.0625rem;letter-spacing:-.01em;border-left:1px solid #9b9890;padding-left:.83rem;line-height:1}
+.rubric,.group,.year,dt{font:400 .89rem/1.4 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.key .condition{font-size:1.0625rem;letter-spacing:-.01em;line-height:1.2}
+.key .condition small{display:block;color:#55524d;font-size:.9rem;line-height:1.35;margin-top:.14rem;letter-spacing:0}
 .swatch{display:inline-block;width:.96rem;height:.96rem;border-radius:100%;flex:none}
 .blue{background:var(--blue)}
 .red{background:var(--red)}
@@ -58,11 +61,11 @@ nav a:hover,nav a[aria-current]{text-decoration:underline;text-underline-offset:
 dialog{background:var(--paper);color:var(--ink);border:1px solid;padding:clamp(1.5rem,4vw,3rem);max-width:min(92vw,35rem)}
 dialog::backdrop{background:#10101894}
 dialog form button{font-size:2.1rem;line-height:1;position:absolute;right:1rem;top:.8rem;padding:.25rem}
-dialog h2{font-size:2.75rem;margin-bottom:2rem}
-dialog dt{color:var(--blue);margin-top:1.25rem}
-dialog dd{margin-top:.3rem}
+dialog h2{font-size:clamp(2rem,6.5vw,2.75rem);margin-bottom:1.3rem;padding-right:1rem}
+dialog dt{color:var(--blue);margin-top:1.05rem}
+dialog dd{margin-top:.22rem;line-height:1.42}
 dialog p{border-top:var(--rule);font-size:.96rem;padding-top:1rem;margin-top:1.35rem}
-/* The walk and the toss use the same 8-bit screen. */
+/* Prochilo’s Research Centre */
 .play-space{position:relative;display:grid;place-items:center;width:100%;min-width:0}
 .play-space>*{grid-area:1/1}
 #game{
@@ -87,8 +90,8 @@ dialog p{border-top:var(--rule);font-size:.96rem;padding-top:1rem;margin-top:1.3
 #game button:hover{text-decoration:underline;text-underline-offset:3px}
 #game #decline{color:var(--light)}
 #decline::before{display:none}
-.talking .pad,.tossing .pad{visibility:hidden}
-.talking #landscape,.tossing #landscape{cursor:default}
+.talking .pad{visibility:hidden}
+.talking #landscape{cursor:default}
 .story{
   grid-area:2/1/4/2;align-self:end;position:relative;
   margin:0 .2em .22em;padding:.65em .85em .32em;background:var(--night);
@@ -106,14 +109,13 @@ dialog p{border-top:var(--rule);font-size:.96rem;padding-top:1rem;margin-top:1.3
 @media(pointer:coarse){.on-key{display:none}.on-tap{display:inline}}
 @media(max-width:49rem){
   .play-space{grid-row:1;max-width:26rem}
+  .beside{display:none}
+  .above{display:inline}
   .spread{gap:1.85rem;padding:1.65rem 0 2rem;grid-template-columns:minmax(0,1fr)}
   .game-bar{padding-block:0 .2em}
 }
 @media print{.play-space{display:none}}
 
-/* Game allocations keep the condition name on the next page as well. */
-.cover:has(#game.assigned) .key strong{display:none}
-.cover:has(#game.assigned) .key .condition{border:0;padding:0}
 .assigned #speech{font-family:var(--mono);font-size:1em;line-height:1.4}
 #game #game-sound{
   margin-left:auto;flex:none;min-width:2.35rem;justify-content:center;
@@ -124,7 +126,6 @@ dialog p{border-top:var(--rule);font-size:.96rem;padding-top:1rem;margin-top:1.3
 #game-sound .quiet,#game-sound[aria-pressed=true] .waves{display:none}
 #game-sound[aria-pressed=true] .quiet{display:block;fill:#ff8f6b}
 #game #game-sound:hover{color:var(--gold)}
-#coin-result{grid-area:3/1;align-self:center;text-align:center;color:var(--gold);font-size:clamp(.875rem,3.8cqw,1.12rem)}
 #game.chat-high .story{align-self:start;margin-top:.4em}
 .story .answers{flex-wrap:wrap;row-gap:0}
 @container(max-width:380px){
@@ -143,7 +144,9 @@ dialog p{border-top:var(--rule);font-size:.96rem;padding-top:1rem;margin-top:1.3
 #game #meet-pip::before{content:none}
 #game #meet-pip:focus-visible{outline-offset:-3px;outline-color:var(--blue)}
 #game[data-pip="map"] #meet-pip{display:block}
-[data-pip="greet"] #pip-portrait{display:block;width:47%}
+[data-pip="thinking"] #pip-portrait,[data-pip="greet"] #pip-portrait{display:block;width:47%}
+#game[data-pip="thinking"] .answers{display:none}
+#game[data-pip="thinking"] .story{cursor:progress}
 [data-pip="bite"] #pip-bite{display:block;left:0;bottom:-2%;width:59%}
 [data-pip="purr"] #pip-purr{display:block;left:0;top:0;width:49%}
 @media(prefers-reduced-motion:no-preference){
@@ -161,9 +164,10 @@ dialog p{border-top:var(--rule);font-size:.96rem;padding-top:1rem;margin-top:1.3
 
 /* Designed edition */
 .status{justify-content:space-between;padding:.9rem 0 1rem;border-bottom:1px solid #201b1740;gap:1rem}
-.group{gap:.65rem;color:var(--blue)}
+.group{display:grid;grid-template-columns:auto 1fr;gap:.28rem .65rem;color:var(--blue)}
 .group strong{font-weight:400}
-.swap{gap:1.4rem;font-size:.96rem}
+.group p{grid-column:2;font:400 1rem/1.45 DM,Arial,sans-serif;max-width:62ch;letter-spacing:normal;text-transform:none;color:var(--ink)}
+.swap{gap:.5rem 1.4rem;font-size:.96rem;flex:none;flex-wrap:wrap}
 .swap button,footer button{text-decoration:underline;text-decoration-thickness:1px}
 .profile{display:grid;grid-template-columns:60% 34%;justify-content:space-between;padding-block:clamp(3.7rem,6.5vw,6.8rem);align-items:center}
 .rubric{color:var(--blue)}
@@ -245,41 +249,41 @@ dialog p{border-top:var(--rule);font-size:.96rem;padding-top:1rem;margin-top:1.3
 #contact .profiles{margin:2.5rem 0 4.5rem}
 footer{border-top:1px solid;padding-top:1.2rem;font-size:.94rem;gap:1.65rem}
 footer>:first-child{margin-right:auto}
-/* The waitlist intentionally resembles a plain, early academic home page. */
-body.wait{font:1.125rem/1.35 "Times New Roman", Times,serif;background:white;color:black;--blue:#0000ee;--red:black;--paper:white;--serif:"Times New Roman",Times,serif}
-.wait .wrap{width:auto;max-width:56rem;margin-inline:1rem}
-.wait .mast,.wait .status,.wait .group,.wait .swap,.wait .profile,.wait .essay,.wait .section-head,.wait article,.wait .pending,.wait .stories summary,.wait footer{display:block;padding:.5rem 0;min-height:0}
-.wait .brand{font:700 1.25rem "Times New Roman",serif;letter-spacing:normal;display:inline}
-.wait a,.wait a:hover,.wait #contact a:hover,.wait .works h3 a,.wait button,.wait button:hover,.wait #contact button:hover,.wait summary,.wait .rubric a{color:#0000ee;text-decoration:underline;cursor:pointer}
-.wait a:visited{color:#551a8b}
-.wait .brand img,.wait .swatch,.wait .portrait::before,.wait .stories summary::after,.wait .menu,.wait .stories summary .rubric,.wait .cv svg,.wait .resources svg{display:none}
-.wait nav{position:static;display:flex!important;gap:.9rem;flex-wrap:wrap;padding:0;background:white;border:none}
-.wait .status{border-bottom:1px solid #777}
-.wait .group,.wait .rubric,.wait .year{font:inherit;color:black;letter-spacing:normal;text-transform:none}
-.wait .group strong{font-weight:bold}
-.wait .wait-note{display:block!important}
-.wait .swap button{padding:.2rem .5rem;font:1rem Arial,sans-serif;color:black;text-decoration:none;background:#eee;border:2px outset;margin-right:1rem}
-.wait .profile{display:block;min-height:16rem;margin-top:1.5rem}
-.wait .profile::after{content:"";display:table;clear:both}
-.wait .portrait{width:min(30%,11rem);float:right;margin:.2rem 0 .5rem 1rem}
-.wait .intro{display:contents}
-.wait .portrait img{border:1px solid}
-.wait .name-block{gap:.4rem;margin:1rem 0}
-.wait #name,.wait #contact h2,.wait .guide-head h2,.wait .works h2{font:bold 2rem/1.12 "Times New Roman",serif;letter-spacing:normal;color:black;margin:0}
-.wait .role,.wait .bio,.wait .opening p,.wait .stories details>div,.wait .address a{font:inherit;letter-spacing:normal;margin:.65rem 0;max-width:100%;color:inherit}
-.wait .address a{color:#0000ee}
-.wait .profiles{gap:.4rem 1rem}
-.wait .guide-head,.wait #contact{background:white;color:black;padding:1rem 0;border-top:1px solid #777;margin-top:1.4rem}
-.wait .guide-head br{display:none}
-.wait .guide-head br+span{margin-left:.2rem}
-.wait .opening h3,.wait .works h3,.wait .stories summary span+span,.wait .exercise h4{font:bold 1.26rem/1.25 "Times New Roman",serif;letter-spacing:normal;margin:.4rem 0}
-.wait .exercise{margin:1rem 0;padding:1rem;border:1px solid #999;max-width:32rem}
-.wait .stories summary{display:list-item;list-style:revert}
-.wait .stories details,.wait .works article,.wait .pending{border:none;border-top:1px solid #aaa;padding:.6rem 0}
-.wait .resources{justify-content:start}
-.wait .works,.wait #contact p,.wait #contact .profiles{padding:.7rem 0;margin-block:1rem}
-.wait footer> *{margin-right:1rem}
-.wait #pronounce,.wait #contact .copy{width:1.8rem;height:1.8rem;border:0;color:#0000ee;background:white}
+/* The control version intentionally resembles a plain, early academic home page. */
+body.plain{font:1.125rem/1.35 "Times New Roman", Times,serif;background:white;color:black;--blue:#0000ee;--red:black;--paper:white;--serif:"Times New Roman",Times,serif}
+.plain .wrap{width:auto;max-width:56rem;margin-inline:1rem}
+.plain .mast,.plain .status,.plain .group,.plain .swap,.plain .profile,.plain .essay,.plain .section-head,.plain article,.plain .pending,.plain .stories summary,.plain footer{display:block;padding:.5rem 0;min-height:0}
+.plain .brand{font:700 1.25rem "Times New Roman",serif;letter-spacing:normal;display:inline}
+.plain a,.plain a:hover,.plain #contact a:hover,.plain .works h3 a,.plain button,.plain button:hover,.plain #contact button:hover,.plain summary,.plain .rubric a{color:#0000ee;text-decoration:underline;cursor:pointer}
+.plain a:visited{color:#551a8b}
+.plain .brand img,.plain .swatch,.plain .portrait::before,.plain .stories summary::after,.plain .menu,.plain .stories summary .rubric,.plain .cv svg,.plain .resources svg{display:none}
+.plain nav{position:static;display:flex!important;gap:.9rem;flex-wrap:wrap;padding:0;background:white;border:none}
+.plain .status{border-bottom:1px solid #777}
+.plain .group,.plain .rubric,.plain .year{font:inherit;color:black;letter-spacing:normal;text-transform:none}
+.plain .group strong{font-weight:bold}
+.plain .group p{margin-top:.22em;color:inherit;font:inherit}
+.plain .swap button{padding:.2rem .5rem;font:1rem Arial,sans-serif;color:black;text-decoration:none;background:#eee;border:2px outset;margin-right:1rem}
+.plain .profile{display:block;min-height:16rem;margin-top:1.5rem}
+.plain .profile::after{content:"";display:table;clear:both}
+.plain .portrait{width:min(30%,11rem);float:right;margin:.2rem 0 .5rem 1rem}
+.plain .intro{display:contents}
+.plain .portrait img{border:1px solid}
+.plain .name-block{gap:.4rem;margin:1rem 0}
+.plain #name,.plain #contact h2,.plain .guide-head h2,.plain .works h2{font:bold 2rem/1.12 "Times New Roman",serif;letter-spacing:normal;color:black;margin:0}
+.plain .role,.plain .bio,.plain .opening p,.plain .stories details>div,.plain .address a{font:inherit;letter-spacing:normal;margin:.65rem 0;max-width:100%;color:inherit}
+.plain .address a{color:#0000ee}
+.plain .profiles{gap:.4rem 1rem}
+.plain .guide-head,.plain #contact{background:white;color:black;padding:1rem 0;border-top:1px solid #777;margin-top:1.4rem}
+.plain .guide-head br{display:none}
+.plain .guide-head br+span{margin-left:.2rem}
+.plain .opening h3,.plain .works h3,.plain .stories summary span+span,.plain .exercise h4{font:bold 1.26rem/1.25 "Times New Roman",serif;letter-spacing:normal;margin:.4rem 0}
+.plain .exercise{margin:1rem 0;padding:1rem;border:1px solid #999;max-width:32rem}
+.plain .stories summary{display:list-item;list-style:revert}
+.plain .stories details,.plain .works article,.plain .pending{border:none;border-top:1px solid #aaa;padding:.6rem 0}
+.plain .resources{justify-content:start}
+.plain .works,.plain #contact p,.plain #contact .profiles{padding:.7rem 0;margin-block:1rem}
+.plain footer> *{margin-right:1rem}
+.plain #pronounce,.plain #contact .copy{width:1.8rem;height:1.8rem;border:0;color:#0000ee;background:white}
 @media(min-width:60rem) and (min-height:62rem){
   .spread{max-height:56rem;align-self:center}
 }
@@ -289,10 +293,9 @@ body.wait{font:1.125rem/1.35 "Times New Roman", Times,serif;background:white;col
   .brand img{width:2.3rem}
   nav{gap:1.55rem}
   .primary{padding:.86rem 1.25rem;font-size:1.04rem}
-  .choice{gap:1.3rem}
   .key{gap:2rem}
   .key>div{gap:.65rem}
-  .key .condition{font-size:1rem;padding-left:.7rem}
+  .key .condition{font-size:1rem}
   .essay{grid-template-columns:42% 53%}
   .opening p:not(.rubric){font-size:1.1rem}
   .stories summary, .pending, article{gap:1rem}
@@ -303,22 +306,23 @@ body.wait{font:1.125rem/1.35 "Times New Roman", Times,serif;background:white;col
 }
 @media(max-width:49rem){
   :root{--head:4.6rem}
-  body.ready:not(.wait) .menu{display:block!important;font-size:1rem;text-decoration:underline;padding:.45rem 0 .45rem 1rem}
+  body.ready:not(.plain) .menu{display:block!important;font-size:1rem;text-decoration:underline;padding:.45rem 0 .45rem 1rem}
   body:not(.ready) .mast{flex-wrap:wrap;padding-block:.8rem}
-  body.ready:not(.wait) nav{position:absolute;top:100%;background:var(--paper);border-block:var(--rule);width:100%;justify-content:start;gap:.5rem 1.2rem;padding:1rem 0;flex-wrap:wrap}
-  body.ready:not(.wait) nav:not(.open){display:none}
+  body.ready:not(.plain) nav{position:absolute;top:100%;background:var(--paper);border-block:var(--rule);width:100%;justify-content:start;gap:.5rem 1.2rem;padding:1rem 0;flex-wrap:wrap}
+  body.ready:not(.plain) nav:not(.open){display:none}
   .mast nav a{font-size:1rem}
   .spread{position:relative;align-content:center;justify-items:center}
   .lede{text-align:center}
   .lede h1{font-size:clamp(3rem,13.3vw,5.55rem);margin:0}
-  .lede p{margin:1.05rem auto 1.25rem;width:100%;font-size:1.125rem;max-width:23rem}
-  .choice{justify-content:center;gap:1.4rem}
+  .lede p{margin:1.05rem auto 0;width:100%;font-size:1.125rem;max-width:25rem}
+  .lede p+p{margin-top:.65em}
+  .bypass{margin-top:.6rem}
   .key{flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.4rem;padding:1.4rem 0;min-height:0}
   .key>div{gap:.5rem}
-  .key .condition{padding:0;border:0}
   .key button{font-size:.94rem;margin:0}
-  .key strong,.rubric,.group{font-size:.875rem}
-  .status{flex-wrap:wrap;gap:.4rem}
+  .rubric,.group{font-size:.875rem}
+  .status{flex-wrap:wrap;gap:.8rem}
+  .swap{max-width:100%}
   .profile{display:flex;flex-direction:column;align-items:start;padding:2.8rem 0;gap:2.4rem}
   .portrait{order:-1;width:min(65%,17rem);margin-bottom:.7rem}
   .name-block{margin-top:.85rem}
@@ -345,7 +349,7 @@ body.wait{font:1.125rem/1.35 "Times New Roman", Times,serif;background:white;col
   .address{gap:.6rem}
   #contact .profiles{margin:1.5rem 0 2.7rem}
   footer{gap:.7rem 1rem;flex-wrap:wrap}
-  .wait .bio{display:block}
+  .plain .bio{display:block}
 }
 @media(max-width:39rem){
   .key{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:start;row-gap:1.1rem}
@@ -353,24 +357,21 @@ body.wait{font:1.125rem/1.35 "Times New Roman", Times,serif;background:white;col
   .key .condition{grid-column:2;font-size:.96rem}
   .key button{grid-column:1/-1;justify-self:center;padding:.3rem .6rem}
   .key .swatch{width:.72rem;height:.72rem}
-  .choice{gap:.8rem 1.1rem}
-  .choice .bypass{font-size:.96rem}
   .primary{padding:.9rem 1rem}
 }
 @media(max-width:23rem){
-  .choice{flex-direction:column;gap:1.05rem}
   .key{column-gap:.6rem}
   .key .condition{font-size:.895rem}
   .brand{font-size:1.17rem}
   .brand img{width:2rem}
   .lede h1{font-size:13.45vw}
-  .wait .portrait{float:none;width:10rem;margin:0}
+  .plain .portrait{float:none;width:10rem;margin:0}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 @media print{
-  #flip,.mast,.status,.dynamic,footer,.copy,#pronounce,dialog,.controls,.resources{display:none!important}
+  #start,.mast,.status,.dynamic,footer,.copy,#pronounce,dialog,.controls,.resources{display:none!important}
   #edition[hidden],#edition{display:block!important}
   .wrap{width:100%}
   .guide-head,#contact{background:white;color:black;padding:1rem 0}
@@ -394,23 +395,23 @@ body.wait{font:1.125rem/1.35 "Times New Roman", Times,serif;background:white;col
 .idea-buttons button:not(.primary){text-decoration:underline;font-size:1rem}
 .idea-buttons button:disabled{opacity:.52;cursor:default}
 #idea-status{min-height:1.5em;font-size:.94rem;margin-top:.85rem}
-.wait #ideas{background:white;border:0;margin:1.6rem 0}
-.wait .idea-inner{display:block;padding:1rem 0;border-top:1px solid}
-.wait .idea-head h2{font:bold 2rem/1.2 "Times New Roman",serif;letter-spacing:0;color:black}
-.wait .idea-head>p:last-child{max-width:none;margin:1rem 0}
-.wait .idea-title,.wait .idea-title button{font:inherit;letter-spacing:0}
-.wait .idea-title button[aria-pressed=true]{background:#ff0;color:black}
-.wait .idea-buttons .primary{padding:.25rem .5rem;border:2px outset;font:1rem Arial,sans-serif;color:black;background:#eee;text-decoration:none}
-.wait .primary svg{display:none}
+.plain #ideas{background:white;border:0;margin:1.6rem 0}
+.plain .idea-inner{display:block;padding:1rem 0;border-top:1px solid}
+.plain .idea-head h2{font:bold 2rem/1.2 "Times New Roman",serif;letter-spacing:0;color:black}
+.plain .idea-head>p:last-child{max-width:none;margin:1rem 0}
+.plain .idea-title,.plain .idea-title button{font:inherit;letter-spacing:0}
+.plain .idea-title button[aria-pressed=true]{background:#ff0;color:black}
+.plain .idea-buttons .primary{padding:.25rem .5rem;border:2px outset;font:1rem Arial,sans-serif;color:black;background:#eee;text-decoration:none}
+.plain .primary svg{display:none}
 @media(max-width:57rem){
   .idea-inner{grid-template-columns:1fr;gap:1.75rem}
   .idea-head>p:last-child{max-width:none}
   .idea-head h2{margin:.55rem 0 1rem;font-size:clamp(2.7rem,9vw,4.3rem)}
   .idea-buttons{gap:1rem}
   .idea-buttons .primary{font-size:1rem;padding:.8rem 1.1rem}
-  body.ready:not(.wait) .menu{display:block!important;font-size:1rem;text-decoration:underline;padding:.45rem 0 .45rem 1rem}
-  body.ready:not(.wait) nav{position:absolute;top:100%;background:var(--paper);border-block:var(--rule);width:100%;justify-content:start;gap:.35rem 1.3rem;padding:1rem 0;flex-wrap:wrap}
-  body.ready:not(.wait) nav:not(.open){display:none}
+  body.ready:not(.plain) .menu{display:block!important;font-size:1rem;text-decoration:underline;padding:.45rem 0 .45rem 1rem}
+  body.ready:not(.plain) nav{position:absolute;top:100%;background:var(--paper);border-block:var(--rule);width:100%;justify-content:start;gap:.35rem 1.3rem;padding:1rem 0;flex-wrap:wrap}
+  body.ready:not(.plain) nav:not(.open){display:none}
   body:not(.ready) .mast{flex-wrap:wrap;padding-block:.8rem}
   body:not(.ready) nav{flex-wrap:wrap;gap:.3rem 1rem}
 }

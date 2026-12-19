@@ -1,7 +1,7 @@
 "use strict";
 // Independent draws. The website does not save allocations or send events.
-function drawCoin(random = Math.random) {
-  return random() < .5 ? "heads" : "tails";
+function drawGroup(random = Math.random) {
+  return random() < .5 ? "intervention" : "control";
 }
 
 // Integer tenths keep a confidence limit exactly on a bound out of the open interval.
@@ -21,7 +21,7 @@ const topics = [
   },
   {
     intervention:["an online mindfulness course", "a guided journalling app", "a self-guided stress management course", "audio-guided relaxation"],
-    comparison:["a waitlist control", "a note-taking app", "an online study skills course", "a digital wellbeing newsletter"],
+    comparison:["a waitlist", "a note-taking app", "an online study skills course", "a digital wellbeing newsletter"],
     outcome:["perceived stress", "wellbeing", "self-reported sleep quality", "repetitive negative thinking"],
     population:["Australian tertiary students", "postgraduate students", "university staff", "students on clinical placement"]
   },
@@ -75,10 +75,10 @@ function launch() {
   const one = selector=>document.querySelector(selector);
   const all = selector=>Array.from(document.querySelectorAll(selector));
   const body=document.body;
-  const cover=id("flip"),edition=id("edition"),nav=id("navigation"),menu=one(".menu");
-  const dialog=id("protocol"), trigger=id("toss"), status=one(".status");
+  const cover=id("start"),edition=id("edition"),nav=id("navigation"),menu=one(".menu");
+  const dialog=id("protocol"), status=one(".status");
   const audio=id("recording"),listen=id("pronounce");
-  let editionName="designed",tossSerial=0;
+  let editionName="designed";
   function showMenu(open) {
     nav.classList.toggle("open",open);
     menu.setAttribute("aria-expanded",String(open));
@@ -111,33 +111,36 @@ function launch() {
 
   function setEdition(mode) {
     editionName=mode;
-    const wait=mode==="tails"||mode==="wait"||mode==="waitlist";
-    body.classList.toggle("wait",wait);
-    one(".group .swatch").className="swatch "+(wait?"red":"blue");
-    id("assignment").textContent=({heads:"Heads / Intervention",tails:"Tails / Waitlist control",intervention:"Intervention",waitlist:"Waitlist control",wait:"Waitlist control",designed:"Designed edition",received:"Intervention received"})[mode];
-    all(".style-switch").forEach(b=>b.textContent=wait?"Receive intervention":"View waitlist");
-    one(".replay").textContent=mode==="designed"?"Try the coin":"Flip again";
-    one('meta[name="theme-color"]').content=wait?"#ffffff":"#f7f4eb";
+    const plain=mode==="control";
+    body.classList.toggle("plain",plain);
+    one(".group .swatch").className="swatch "+(plain?"red":"blue");
+    const titles={intervention:"Intervention",control:"Control",designed:"Modern design"};
+    id("assignment").textContent=titles[mode];
+    const note=id("edition-note");
+    // People who skip the draw or decline consent haven't been assigned a group.
+    note.hidden=mode==="designed";
+    note.textContent=note.hidden?"":plain
+      ?"The intervention is modern web design. For comparison, you get the same content in Times New Roman."
+      :"You’re seeing the modern design we’re testing. The control group sees the same content in a plain layout.";
+    all(".style-switch").forEach(b=>b.textContent=plain?"View modern version":"View plain version");
+    one('meta[name="theme-color"]').content=plain?"#ffffff":"#f7f4eb";
   }
   const game=window.ResearchCentre?.mount({
-    draw:drawCoin,
-    onReceipt:enrolled=>{trigger.querySelector("span").textContent=enrolled?"Open my edition":"Enter site"},
+    draw:drawGroup,
     visit:dest=>{location.hash=dest}
   });
-  function stopToss() {
-    tossSerial++;
-    trigger.disabled=false;
-    trigger.querySelector("span").textContent="Flip the coin";
-  }
   function route(navigate) {
     let dest=location.hash.slice(1);
-    const mode=["heads","tails","intervention","waitlist"].includes(dest);
-    if(!mode && !id(dest))dest="flip";
+    // Retain bookmarks and shared links from earlier versions of the site.
+    if(dest==="waitlist"||dest==="tails")dest="control";
+    if(dest==="heads")dest="intervention";
+    if(dest==="flip")dest="start";
+    const mode=dest==="intervention"||dest==="control";
+    if(!mode && !id(dest))dest="start";
     // Keep fragment links to game controls from hiding their parent screen.
-    if(!mode && cover.contains?.(id(dest)) && dest!=="game")dest="flip";
-    const entrance=dest==="flip"||dest==="game";
+    if(!mode && cover.contains?.(id(dest)) && dest!=="game")dest="start";
+    const entrance=dest==="start"||dest==="game";
     const first=edition.hidden||entrance;
-    stopToss();
     showMenu(false);
     if(dialog.open)dialog.close();
     if(!audio.paused)audio.pause();
@@ -160,28 +163,11 @@ function launch() {
   window.addEventListener("hashchange",()=>route(true));
   all(".style-switch").forEach(button=>button.addEventListener("click",()=>{
     const footer=!!button.closest("footer");
-    setEdition(body.classList.contains("wait")?"received":"wait");
+    setEdition(body.classList.contains("plain")?"intervention":"control");
     const target=footer?id("contact"):status;
     target.scrollIntoView({block:footer?"end":"start"});
     button.focus({preventScroll:true});
   }));
-
-  function flip(){
-    if(trigger.disabled||cover.hidden)return;
-    if(game?.destination){location.hash=game.destination;return}
-    const serial=++tossSerial;
-    const outcome=drawCoin();
-    trigger.disabled=true;
-    trigger.querySelector("span").textContent="Flipping…";
-    function landed(){
-      if(serial!==tossSerial)return;
-      trigger.querySelector("span").textContent=outcome==="heads"?"Heads":"Tails";
-      setTimeout(()=>{if(serial===tossSerial)location.hash=outcome},1150);
-    }
-    if(game)game.toss(outcome,landed);
-    else landed();
-  }
-  trigger.addEventListener("click",flip);
 
   const range=id("precision");
   function updateInterval() {

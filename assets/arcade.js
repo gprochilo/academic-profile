@@ -1,4 +1,4 @@
-/* Pixel token, allocation tune and local tram recording. */
+/* Allocation tune and local tram recording. */
 "use strict";
 window.Arcade = (() => {
   const sampleRate=24000;
@@ -51,7 +51,7 @@ window.Arcade = (() => {
       try{playing.stop()}catch{}
       playing=null;
     }
-    // Unlock only during a deliberate user action, including the start of a toss.
+    // Unlock only during a deliberate user action.
     function ready(){
       if(!Context||muted)return false;
       try{
@@ -95,113 +95,8 @@ window.Arcade = (() => {
     });
     button.hidden=!Context&&!tram.play;
     update();
-    return {play,stop,ready};
+    return {play,stop};
   }
 
-  // Token faces are 35 pixels wide. The cylinder edge stays visible during rotation.
-  const palette={
-    k:"#171832",d:"#ac491e",o:"#ea8125",y:"#ffcb39",l:"#fff185",w:"#fffde5",
-    b:"#253fc8",a:"#74baff",r:"#ff5031",n:"#713622"
-  };
-  const lab=[
-    ".........kk........",
-    ".........krrrr.....",
-    ".........krrrr.....",
-    ".........k.........",
-    "....kkkkkkkkkkk....",
-    "...kbbbbbbbbbbbk...",
-    "..kbbbbbbbbbbbbbk..",
-    ".kbbbbbbbbbbbbbbbk.",
-    "kkkkkkkkkkkkkkkkkkk",
-    "..kwwwwwwwwwwwwwk..",
-    "..kwkkkwkkkwkkkwk..",
-    "..kwkakwkbkwkakwk..",
-    "..kwkakwkbkwkakwk..",
-    "..kwkkkwkbkwkkkwk..",
-    "..kwwwwwkbkwwwwwk..",
-    ".kkkkkkkkkkkkkkkkk."
-  ];
-  const hourglass=[
-    "kkkkkkkkkkkkkkk",
-    "kbbbbbbbbbbbbbk",
-    "kkkkkkkkkkkkkkk",
-    ".kawwwwwwwwwak.",
-    ".kawwwwwwwwwak.",
-    ".karyyyyyyyrak.",
-    "..karyyyyyrak..",
-    "...karyyyrak...",
-    "....karyrak....",
-    ".....kkrkk.....",
-    "....kawowak....",
-    "...kawwowaak...",
-    "..kawwwowwwak..",
-    ".kawwworowwwak.",
-    ".kawwoyyyowwak.",
-    ".kaooyyyyyooak.",
-    "kkkkkkkkkkkkkkk",
-    "kbbbbbbbbbbbbbk",
-    "kkkkkkkkkkkkkkk"
-  ];
-  function mint(symbol){
-    const face=[];
-    for(let y=-17;y<=17;y++){
-      const row=[];
-      for(let x=-17;x<=17;x++){
-        const r=Math.hypot(x,y),light=x+y<0;
-        let c=null;
-        if(r<17.45)c="k";
-        if(r<16.05)c=light?"l":"d";
-        if(r<14.5)c="y";
-        if(r<13.6)c=light?"o":"l";
-        if(r<12.5)c=light?"d":"o";
-        if(r<11.7)c="y";
-        if(r>13.7&&r<16.1&&x+y<-19)c="w";
-        const sy=y+Math.floor(symbol.length/2),sx=x+Math.floor(symbol[0].length/2);
-        const mark=symbol[sy]?.[sx];
-        if(mark&&mark!==".")c=mark;
-        row.push(c);
-      }
-      face.push(row);
-    }
-    return face;
-  }
-  const faces=[mint(lab),mint(hourglass)];
-  function token(ctx,outcome,t){
-    const box=(c,x,y,w,h)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
-    const p=Math.min(1,t/.84),flip=(outcome==="heads"?6:7)*Math.PI*p;
-    const cos=Math.cos(flip),sin=Math.sin(flip);
-    const bounce=t>.84?Math.sin((t-.84)/.16*Math.PI)*5:0;
-    const cy=Math.round(75-14*p-4*p*(1-p)*29-bounce);
-    const face=faces[cos<0?1:0],height=Math.round(35*Math.abs(cos));
-    const depth=Math.round(6*Math.abs(sin));
-    const top=cy-height;
-    box("#232651",0,0,192,128);
-    const shadow=20+Math.round(cy/5);
-    box("#171832",96-shadow,104,shadow*2,3);
-    box("#171832",102-shadow,102,shadow*2-12,7);
-    // Draw the gilded rim behind the face, then the foreshortened rows.
-    if(depth){
-      const offset=cos*sin>0?-1:1;
-      for(let x=0;x<35;x++){
-        const edge=Math.round(Math.sqrt(Math.max(0,306-(x-17)**2))*Math.abs(cos))*2;
-        const y=cy+(offset<0?-edge-depth*2:edge-depth);
-        const colour=x<2||x>32?"d":x%3===0?"o":x<17?"l":"y";
-        box(palette.k,61+2*x,y-1,2,depth*3+2);
-        box(palette[colour],61+2*x,y+1,2,depth*3-2);
-      }
-    }
-    for(let j=0;j<height;j++){
-      const row=face[Math.floor(35*(j+.5)/height)];
-      for(let x=0;x<35;x++){
-        if(row[x])box(palette[row[x]],61+2*x,top+j*2,2,2);
-      }
-    }
-    for(const [x,y,seed] of [[42,37,0],[151,73,1],[132,22,2],[51,90,3]]){
-      const size=t===1?4-seed%3:1+Math.floor(4*Math.abs(Math.cos(seed+t*8)));
-      box(palette.l,x-size,y,2*size+1,1);
-      box(palette.l,x,y-size,1,2*size+1);
-      if(size>2)box(palette.w,x-1,y-1,3,3);
-    }
-  }
-  return {token,sound};
+  return {sound};
 })();
