@@ -3,283 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Guy Prochilo, PhD | Statistics and randomised trials</title>
-  <meta name="description" content="Guy Prochilo teaches statistics and runs randomised trials at ISN Psychology in Melbourne. Explore a field guide to interpreting evidence in psychology.">
   <meta name="theme-color" content="#f7f4eb">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/coin.js?v=14" defer></script>
-  <script src="assets/site.js" defer></script>
+  <title>Guy Prochilo | Teaching and research in psychology</title>
+  <meta name="description" content="Guy Prochilo, Lecturer in Psychology and Honours Course Coordinator, ISN Psychology. I teach statistics and research methods, coordinate the Psychology Honours program at ISN Psychology and supervise student research from Honours through to doctoral level.">
+  <link rel="stylesheet" href="assets/style.css?v=24">
+  <script src="assets/site.js?v=24" defer></script>
 </head>
-<body>
-  <a class="assist skip" href="#about">Skip to profile</a>
-  <header class="mast wrap">
-    <a class="brand" href="#start" aria-label="Return to the start">
-      <img src="assets/mark.svg" width="46" height="36" alt="">
-      <span><span data-field="shortName">Guy Prochilo</span><span class="credential">, PhD</span></span>
-    </a>
-    <nav id="navigation" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#guide">Field guide</a>
-      <a href="#ideas">Study ideas</a>
-      <a href="#publications">Publications</a>
-      <a href="#contact">Contact</a>
-      <a class="cv" href="cv.pdf" title="Selected CV (PDF, December 2026)" target="_blank" rel="noopener">CV<svg aria-hidden="true"><use href="#doc"/></svg></a>
+<body id="top" data-page="index" class="home">
+  <a class="skip" href="#about">Skip to content</a>
+  <aside id="sidebar" aria-label="Page navigation">
+    <button id="menu" type="button" aria-controls="contents" aria-expanded="false" hidden>
+      <span>Contents</span><span id="here">About</span>
+    </button>
+    <div id="contents">
+      <nav aria-label="Contents">
+        <h2>Contents</h2>
+        <ul id="chapters">
+          <li><a href="#about" aria-current="location">About</a></li>
+          <li><a href="#teaching">Teaching</a></li>
+          <li><a href="#supervision">Research supervision</a></li>
+          <li><a href="#leadership">Educational leadership</a></li>
+          <li><a href="#resources">Teaching resources</a></li>
+          <li><a href="#guide">Current Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+  <div id="page">
+  <header id="about" aria-labelledby="name">
+    <span class="portrait"><img src="portrait.webp" width="460" height="460" alt="Guy Prochilo"></span>
+    <div class="identity">
+      <div class="heading">
+        <h1 id="name"><span data-field="name">Guy Prochilo</span>, PhD</h1>
+        <a id="pronounce" href="name.mp3" title="Hear my name" aria-label="Hear my name">
+          <svg viewBox="0 0 24 24" class="waves" aria-hidden="true"><path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM15 8a5.5 5.5 0 0 1 0 8M18 4.6a10 10 0 0 1 0 14.8"/></svg>
+          <svg viewBox="0 0 24 24" class="stop" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <audio id="recording" src="name.mp3" preload="none"></audio>
+      </div>
+      <p class="position"><strong data-field="role">Lecturer in Psychology and Honours Course Coordinator</strong><br>
+        <a data-link="institution" href="https://www.isn.edu.au/guy-procholio-profile" data-field="institution">ISN Psychology</a>, <span data-field="location">Melbourne, Australia</span><br>
+        <a data-link="email" href="mailto:gprochilo@isn.edu.au" data-field="email">gprochilo@isn.edu.au</a>
+      </p>
+    </div>
+    <p class="bio" data-field="bio">I teach statistics and research methods, coordinate the Psychology Honours program at ISN Psychology and supervise student research from Honours through to doctoral level.</p>
+    <p class="bridge" data-field="bridge">My research examines digital mental health interventions. One question connects my research and teaching. When two groups look much the same, how much of a difference can we actually rule out?</p>
+    <nav class="profiles" aria-label="CV and profiles">
+      <a href="cv.pdf" title="Selected CV (PDF, December 2026)" target="_blank" rel="noopener">CV (PDF)</a>
+      <a data-link="scholar" href="https://scholar.google.com.au/citations?user=WlrfCXoAAAAJ&amp;hl=en">Google Scholar</a>
+      <a data-link="orcid" href="https://orcid.org/0000-0002-1544-3694">ORCID</a>
+      <a data-link="github" href="https://github.com/gprochilo">GitHub</a>
+      <a data-link="linkedin" href="https://www.linkedin.com/in/guyprochilo/">LinkedIn</a>
     </nav>
-    <button type="button" class="menu dynamic" aria-controls="navigation" aria-expanded="false">Menu</button>
   </header>
+
   <main>
-    <!-- The same content is available with or without a toss. -->
-    <div id="start" class="cover wrap" hidden>
-      <div class="spread">
-        <div class="lede">
-          <h1 tabindex="-1" id="title">A randomised<br>website<span class="stop">.</span></h1>
-          <p class="experiment" data-field="intro">Would visitors spend longer on my academic website if it had a modern design?</p>
-          <p class="explain">I made two versions of this site, one plain and one modern. Both have the same content. A coin toss decides which one you see.</p>
-          <div class="actions">
-            <button id="toss" type="button" class="primary">Flip the coin</button>
-            <a class="bypass" href="#about">Skip randomisation</a>
-          </div>
-          <p class="demo">Just for fun, I’ve set this up like my favourite kind of study — a randomised trial. I’m not timing you.</p>
-        </div>
-        <button id="coin" type="button" aria-label="Flip the coin" aria-describedby="coin-guide">
-          <canvas width="128" height="112" id="coin-art" aria-hidden="true"></canvas>
-        </button>
-        <span class="assist" role="status" aria-atomic="true" id="coin-result"></span>
-      </div>
-      <div class="key">
-        <div id="coin-guide">
-          <span class="condition"><span class="swatch blue"></span><span><b>Heads</b><small>Modern design</small></span></span>
-          <span class="condition"><span class="swatch red"></span><span><b>Tails</b><small>Plain design</small></span></span>
-        </div>
-        <div class="tools">
-          <button type="button" id="sound" aria-label="Mute coin sound" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z"/><path class="waves" d="M15 8a5.5 5.5 0 0 1 0 8m3.5-11a10 10 0 0 1 0 14"/><path class="quiet" d="m15 9 6 6m-6 0 6-6"/></svg>
-            <span>Mute</span>
-          </button>
-          <button id="protocol-button" type="button" aria-haspopup="dialog"><span aria-hidden="true">i</span>Information sheet</button>
-        </div>
-      </div>
-    </div>
-    <dialog id="protocol" aria-labelledby="trial-name">
-      <form method="dialog"><button type="submit" aria-label="Close information sheet">×</button></form>
-      <h2 id="trial-name">Study information sheet</h2>
-      <dl>
-        <dt>Research question</dt><dd data-field="intro">Would visitors spend longer on my academic website if it had a modern design?</dd>
-        <dt>Why two pages?</dt><dd>To see whether the design makes a difference, I need something to compare it with. The plain page is the <strong>control</strong>. The modern design is the change I’m testing, called the <strong>intervention</strong>. Both pages have the same content.</dd>
-        <dt>Why flip a coin?</dt><dd>If visitors chose their own page, people in a hurry might all pick the plain one. Giving everyone a 50/50 chance helps make the groups similar to start with. That’s randomisation.</dd>
-        <dt>What would I compare?</dt><dd>Imagine visitors spent an average of 90 seconds on the plain page and 120 seconds on the modern one. That’s a difference of 30 seconds. I made those numbers up.</dd>
-        <dt>Data collection</dt><dd>None. I have enough data to analyse.</dd>
-      </dl>
-      <p>I’m not timing your visit. Skip the toss to open the modern page. You can switch designs at any time or go straight to <a href="#publications">my papers</a>.</p>
-    </dialog>
+    <section id="teaching" aria-labelledby="teaching-title">
+      <h2 id="teaching-title">Teaching</h2>
+      <p data-field="teachingBrief">I’ve taught two units at ISN Psychology since 2020. Honours students take ISN403 Research Methods, and Master of Professional Psychology students take ISNP2208 Research Project.</p>
+      <p class="read-on"><a href="teaching.html">Teaching portfolio</a><a href="teaching.html#approach">ISN403 class activity</a></p>
+    </section>
 
-    <div id="edition">
-      <div class="status wrap dynamic" aria-label="Website edition" tabindex="-1">
-        <div class="group" aria-live="polite" aria-atomic="true">
-          <span class="swatch blue"></span><strong id="assignment">You are viewing the intervention webpage.</strong>
-          <p id="edition-note"></p>
-        </div>
-        <div class="swap">
-          <button type="button" class="style-switch">View plain version</button>
-          <a class="replay" href="#start">Back to coin toss</a>
+    <section id="supervision" aria-labelledby="supervision-title">
+      <h2 id="supervision-title" data-field="q4">Research supervision</h2>
+      <p class="supervision-totals"><strong>96 Honours theses</strong><strong>5 master’s theses</strong><strong data-field="doctoralCount">1 doctoral thesis submitted</strong></p>
+      <h3 id="how" data-field="howHeading">How I supervise</h3>
+      <p data-field="b4">Students work together on research projects that would be difficult to undertake individually within an Honours year. Depending on the project, they may help design a trial, recruit participants, collect data, evaluate published studies or analyse existing datasets.</p>
+      <p data-field="individualThesis">Each student develops a research question, justifies their methodological decisions and writes an individual thesis.</p>
+      <p data-field="independence">Two students can use the same dataset and face quite different decisions. For someone studying sleep, the question might be whether to measure time asleep or the proportion of time in bed spent asleep. What would each measure miss?</p>
+      <h3 id="doctoral">Doctoral research</h3>
+      <p class="doctor"><strong data-field="doctoralName">Kurukulage Niva Perera</strong><br><span data-field="doctoralStatus">Doctor of Psychology (DPsych) · Submitted in 2026 · Under assessment</span></p>
+      <p data-field="doctoralAbout">Niva investigated mindfulness interventions in community sport and exercise. Her research combined a systematic review and meta-analysis with a randomised controlled trial. She also explored outcomes for participants who had experienced a sports injury.</p>
+      <details class="title-note"><summary>Full thesis title</summary><p data-field="doctoralTitle">Mindfulness Interventions in Community Sports and Exercise: A Systematic Review and Meta-Analysis and a Randomised Controlled Trial With an Exploratory Sport-Injury Subgroup Analysis</p></details>
+      <h3 id="featured"><span class="feature-label">Featured group project</span> <span data-field="featuredTitle">Smiling Mind and Pi</span></h3>
+      <p data-field="supervisionIntro">In one trial, we compared a mindfulness app, a conversational AI app and a waitlist. One Honours student asked whether Pi reduced loneliness. Another examined whether Smiling Mind helped with stress.</p>
+      <p class="archive-link"><a href="supervision.html">Explore all 101 Honours and master’s theses <span aria-hidden="true">→</span></a></p>
+      <h3 id="enquiries">Interested in working with me?</h3>
+      <p data-field="invite">I welcome supervision enquiries about digital mental health, experimental design, evidence synthesis and statistical inference.</p>
+      <p><a data-link="email" href="mailto:gprochilo@isn.edu.au">Email me about supervision</a></p>
+    </section>
+
+    <section id="leadership" aria-labelledby="leadership-title">
+      <h2 id="leadership-title">Educational leadership</h2>
+      <p data-field="leadershipBrief">I led the Honours program’s successful APAC reaccreditation through 2031. The assessment map I developed became a template for other programs at ISN Psychology.</p>
+      <p class="read-on"><a href="teaching.html#leadership">Curriculum, assessment and accreditation</a></p>
+      <h3 id="service">Professional development and service</h3>
+      <p data-field="committees">At ISN Psychology, I serve on the Scholarly Research and Teaching Committee, the Learning and Teaching Committee and the Course Progress Grade Assessment Committee.</p>
+      <p class="read-on"><a href="teaching.html#service">Mentoring and professional activities</a></p>
+    </section>
+
+    <section id="resources" aria-labelledby="resources-title">
+      <h2 id="resources-title">Teaching resources</h2>
+      <p data-field="resourcesBrief">Can a difference be statistically significant and still be too small to matter? Try changing the precision of an estimate while keeping the difference between groups fixed.</p>
+      <p class="read-on"><a href="resources.html#equivalence">Try equivalence testing</a><a href="resources.html">All eight statistics exercises</a></p>
+    </section>
+
+    <section id="guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Current Research</h2>
+      <p data-field="researchUpdate">Our team has completed five randomised controlled trials of digital mental health interventions. We are currently analysing the data and preparing manuscripts for publication.</p>
+      <p class="read-on"><a href="research.html#mindfulness" data-field="question">Online mindfulness for tertiary students</a><a href="research.html#apps" data-field="q1">Smiling Mind and Pi</a></p>
+    </section>
+
+    <section id="publications" class="works" aria-labelledby="papers-title">
+      <div class="section-head">
+        <h2 id="papers-title">Publications</h2>
+      </div>
+      <div class="pending" id="manuscript">
+        <span class="year" data-field="paperStatus">Under review</span>
+        <div><h3 data-field="paperName">A pragmatic randomized trial of an online mindfulness course for stress and wellbeing in Australian tertiary students</h3>
+          <p data-field="journalName">Mental Health and Prevention</p>
+          <details class="science">
+            <summary>Open science and data availability</summary>
+            <p class="registration">Trial registration <a data-link="registration" href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=379934&amp;isClinicalTrial=False" data-field="registration">ACTRN12621000610831</a></p>
+            <p class="note" data-field="paperNotes">The record includes the course description and planned analyses. It does not link to a separate protocol, study materials, data or code.</p>
+            <p class="access"><strong>Data and code</strong> <span data-field="paperAccess">The registration describes our plan to share de-identified participant responses on the Open Science Framework. We also plan to share all the scripts needed to reproduce the results.</span></p>
+          </details>
         </div>
       </div>
-      <!-- PROFILE -->
-      <section id="about" class="profile wrap" aria-labelledby="name" tabindex="-1">
-        <figure class="portrait"><img src="portrait.webp" alt="Guy Prochilo" width="460" height="460"></figure>
-        <div class="intro">
-          <p class="rubric"><a data-link="institution" href="https://www.isn.edu.au/guy-procholio-profile" data-field="institution">ISN Psychology</a> <span aria-hidden="true">/</span> <span data-field="location">Melbourne, Australia</span></p>
-          <div class="name-block">
-            <h1 id="name" data-field="name">Guy Prochilo</h1>
-            <a id="pronounce" href="name.mp3" aria-label="Hear my name" title="Hear my name">
-              <svg aria-hidden="true"><use href="#speaker"/></svg>
-            </a>
-            <audio id="recording" preload="none" src="name.mp3"></audio>
-          </div>
-          <p class="role" data-field="role">Lecturer in Psychology and Honours Course Coordinator</p>
-          <p class="bio" data-field="bio">I teach statistics and design randomised trials of digital mental health interventions. When two groups look much the same, how much of a difference can we actually rule out?</p>
-          <div class="profiles">
-            <a data-link="email" href="mailto:gprochilo@isn.edu.au">Email</a>
-            <a data-link="scholar" href="https://scholar.google.com.au/citations?user=WlrfCXoAAAAJ&amp;hl=en">Google Scholar</a>
-            <a data-link="github" href="https://github.com/gprochilo">GitHub</a>
-            <a data-link="orcid" href="https://orcid.org/0000-0002-1544-3694">ORCID</a>
-          </div>
-        </div>
-
-      </section>
-      <section id="guide" aria-labelledby="guide-heading" tabindex="-1">
-        <div class="guide-head">
-          <div class="wrap">
-            <h2 id="guide-heading">A field guide to <br>questionable conclusions<span class="stop">.</span></h2>
-          </div>
-        </div>
-        <div class="wrap essay">
-          <div class="opening">
-            <p class="rubric">Mindfulness &amp; equivalence</p>
-            <h3 data-field="question">We found no statistically significant difference. Now what?</h3>
-            <p data-field="trial">We compared an online mindfulness course with a waitlist for Australian tertiary students. We didn’t find a statistically significant difference between the groups. Could we rule out effects large enough to matter? I used equivalence testing to ask that second question.</p>
-            <p><a href="#manuscript" data-field="paperLink">Manuscript under review</a></p>
-          </div>
-          <figure class="exercise" aria-labelledby="chart-title">
-            <p class="rubric">Illustrative data only</p>
-            <h4 id="chart-title">Same estimate, different precision</h4>
-            <p>Imagine we agree in advance that a one-point difference matters. The estimate stays at +0.2 points. Try tightening the interval.</p>
-            <div class="plot" aria-hidden="true">
-              <div class="bounds"></div><span class="zero"></span>
-              <div class="ci"><span></span></div>
-              <div class="ticks"><span>−3</span><span>−2</span><b>−1</b><span>0</span><b>+1</b><span>+2</span><span>+3</span></div>
+      <div id="publication-list">
+        <article>
+          <span class="year">2021</span>
+          <div class="entry">
+            <h3><a class="paper" href="https://doi.org/10.1186/s40814-020-00751-6">A 16-week aerobic exercise and mindfulness-based intervention on chronic psychosocial stress: a pilot and feasibility study</a></h3>
+            <p class="authors">G. A. Prochilo, R. J. S. Costa, C. Hassed, R. Chambers &amp; P. Molenberghs</p>
+            <p class="journal">Pilot and Feasibility Studies, 7, 64</p>
+            <details class="science">
+              <summary>Open science and data availability</summary>
+              <div class="sources">
+              <a class="code" href="https://github.com/gprochilo/stress_trial">Analysis code</a>
+              <a href="https://static-content.springer.com/esm/art%3A10.1186%2Fs40814-020-00751-6/MediaObjects/40814_2020_751_MOESM1_ESM.pdf">Study materials (PDF)</a>
+              <a href="https://static-content.springer.com/esm/art%3A10.1186%2Fs40814-020-00751-6/MediaObjects/40814_2020_751_MOESM2_ESM.pdf">Supplementary results (PDF)</a>
+              <a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=378787">Registration (ACTRN12619001726145)</a>
+              <a href="https://doi.org/10.31234/osf.io/8w45k">Preprint</a>
             </div>
-            <div class="readout">90% confidence interval <output for="precision" id="endpoints">[−2.0, +2.4]</output></div>
-            <div class="controls dynamic">
-              <input id="precision" type="range" min="0" max="17" step="1" value="0" aria-label="Estimate precision" aria-describedby="conclusion">
-              <div><button type="button" data-width="0">Less precise</button><button type="button" data-width="17">More precise</button></div>
-            </div>
-            <p id="conclusion" role="status">Inconclusive. The interval includes zero and extends beyond the equivalence bounds of −1 and +1.</p>
-            <details class="note">
-              <summary>Why a 90% interval?</summary>
-              <p>For two one-sided equivalence tests at the 5% level, the whole 90% confidence interval must sit inside the chosen bounds. Here, both the wide interval [−2.0, +2.4] and the narrow interval [−0.3, +0.7] include zero. Only the narrow one establishes equivalence within a point.</p>
-              <p>These numbers are invented for teaching. <a href="https://doi.org/10.1177/2515245918770963">Read the tutorial by Lakens, Scheel and Isager</a>.</p>
+              <p class="note">The R code and instructions for reproducing the results are public. We registered this trial retrospectively. The registry cites the preprint for the protocol and analysis plan.</p>
+              <p class="access"><strong>Data access</strong> <span>On advice from the Monash ethics committee, participant data are not public. De-identified data are available from the corresponding author on reasonable request.</span></p>
             </details>
-          </figure>
-        </div>
-        <div class="wrap stories">
-          <details id="apps">
-            <summary><span class="rubric">Trial design</span><span data-field="q1">What happens when you put a chatbot in a trial?</span></summary>
-            <div>
-              <p data-field="a1">A mindfulness app gives you an exercise to follow. A chatbot asks what’s on your mind. How do you compare the two when people can use them so differently?</p>
-              <p data-field="b1">A doctoral student and I completed a six-week trial comparing Smiling Mind, the conversational AI app Pi and a waitlist in Australian adults. We measured anxiety, wellbeing and perceived stress, and tracked adherence each week. That gives us a way to describe what taking part actually involved for each group.</p>
-              <p class="rubric">Trial registration ACTRN12624001320549</p>
-            </div>
-          </details>
-          <details id="software">
-            <summary><span class="rubric">Open science</span><span data-field="q2">Should students have to pay to rerun their own analyses?</span></summary>
-            <div>
-              <p data-field="a2">Imagine trying to revise a paper from your Honours thesis a year after graduating. You have the data and the analysis file. Your university software licence has expired.</p>
-              <p data-field="b2">I moved our Honours research methods teaching from SPSS to jamovi, an open-source statistics package. Graduates can still run the software when a reviewer asks them to check a result.</p>
-              <a href="https://www.jamovi.org/">Explore jamovi</a>
-            </div>
-          </details>
-          <details id="accreditation">
-            <summary><span class="rubric">Accreditation</span><span data-field="q3">How do you know a psychology degree teaches what it promises?</span></summary>
-            <div>
-              <p data-field="a3">Take informed consent. A student might be able to define it on paper. Can they explain it to a person sitting across from them? A roleplay gives us different evidence.</p>
-              <p data-field="b3">I led the APAC reaccreditation of ISN Psychology’s Bachelor of Psychological Science (Honours), securing accreditation through 2031. I revised six course learning outcomes and mapped them to teaching and assessment across all six units. The assessment map became a template for other programs.</p>
-            </div>
-          </details>
-          <details id="supervision">
-            <summary><span class="rubric">Supervision</span><span data-field="q4">How do you teach someone to become a researcher?</span></summary>
-            <div>
-              <p data-field="a4">Give them a real decision to make. For example, should we measure the change in each person’s symptom score, or count how many people cross a particular threshold? The same data can answer both questions. The answers mean different things.</p>
-              <p data-field="b4">My students work on trial design, recruitment, data collection and analysis. They learn to justify their decisions and report the uncertainty around their estimates. From November 2025 to November 2026, 16 Honours students and one doctoral student submitted theses under my supervision.</p>
-            </div>
-          </details>
-        </div>
-      </section>
-      <section id="ideas" aria-labelledby="ideas-heading" tabindex="-1">
-        <div class="wrap idea-inner">
-          <div class="idea-head">
-            <p class="rubric">Study ideas</p>
-            <h2 id="ideas-heading">Thesis roulette<span class="stop">.</span></h2>
-            <p>One click gets you a working title. The literature review is still yours.</p>
           </div>
-          <div class="generator">
-            <p class="idea-title" id="idea-title" aria-live="polite" aria-atomic="true">The effect of <button type="button" data-term="intervention">worked examples</button> versus <button type="button" data-term="comparison">independent practice</button> on <button type="button" data-term="outcome">statistical reasoning</button> in <button type="button" data-term="population">psychology undergraduates</button> — a<span id="article-n"></span> <button type="button" data-term="design">pragmatic</button> randomised controlled trial with a <button type="button" data-term="followup">6-week</button> follow-up</p>
-            <div class="dynamic">
-              <p class="instructions">Select an underlined phrase to lock it for the next draw. Select it again to release it.</p>
-              <div class="idea-buttons">
-                <button type="button" id="draw" class="primary">
-                  <svg viewBox="0 0 26 26" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                    <rect x="3" y="3" width="20" height="20" rx="3" transform="rotate(-8 13 13)"/>
-                    <g fill="currentColor" stroke="none"><circle cx="7.2" cy="8.5" r="1.6"/><circle cx="17.4" cy="7.1" r="1.6"/><circle cx="13" cy="13" r="1.6"/><circle cx="8.6" cy="18.8" r="1.6"/><circle cx="18.8" cy="17.4" r="1.6"/></g>
-                  </svg>Randomise a study
-                </button>
-                <button type="button" id="copy-title">Copy title</button>
-                <button type="button" id="unlock" hidden>Unlock all</button>
-              </div>
-              <p id="idea-status" role="status">These are hypothetical studies.</p>
+        </article>
+        <article>
+          <span class="year">2019</span>
+          <div class="entry">
+            <h3><a class="paper" href="https://doi.org/10.15626/MP.2018.935">An extended commentary on post-publication peer review in organizational neuroscience</a></h3>
+            <p class="authors">G. A. Prochilo, W. R. Louis, S. Bode, H. Zacher &amp; P. Molenberghs</p>
+            <p class="journal">Meta-Psychology, 3</p>
+            <details class="science">
+              <summary>Open science and data availability</summary>
+              <div class="sources">
+              <a class="code" href="https://github.com/gprochilo/org_neuro_com">Analysis code</a>
+              <a href="https://open.lnu.se/index.php/metapsychology/article/download/935/2085">Full text (PDF)</a>
+              <a href="https://doi.org/10.17605/OSF.IO/AYUXZ">Peer review history</a>
             </div>
+              <p class="note">Tobias Mühlmeister reproduced the analyses. The journal lists preregistration as N/A for this commentary.</p>
+              <p class="access"><strong>Data access</strong> <span>We used published studies. The public repository includes citation data and the values plotted in Figure 4.</span></p>
+            </details>
           </div>
-        </div>
-      </section>
-      <section id="publications" class="wrap works" aria-labelledby="papers-title" tabindex="-1">
-        <div class="section-head">
-          <h2 id="papers-title">Papers<span class="stop">.</span></h2>
-          <a data-link="scholar" href="https://scholar.google.com.au/citations?user=WlrfCXoAAAAJ&amp;hl=en">Google Scholar</a>
-        </div>
-        <div class="pending" id="manuscript" tabindex="-1">
-          <span class="rubric" data-field="paperStatus">Under review</span>
-          <div><h3 data-field="paperName">A pragmatic randomized trial of an online mindfulness course for stress and wellbeing in Australian tertiary students</h3>
-            <p data-field="journalName">Mental Health and Prevention</p>
+        </article>
+        <article>
+          <span class="year">2017</span>
+          <div class="entry">
+            <h3><a class="paper" href="https://doi.org/10.1177/0149206314565242">The neuroscience of inspirational leadership: the importance of collective-oriented language and shared group membership</a></h3>
+            <p class="authors">P. Molenberghs, G. Prochilo, N. K. Steffens, H. Zacher &amp; S. A. Haslam</p>
+            <p class="journal">Journal of Management, 43(7), 2168–2194</p>
+            <details class="science">
+              <summary>Open science and data availability</summary>
+              <div class="sources">
+              <a href="https://www.dropbox.com/s/m01ztok8xjx91m9/Molenberghs%20et%20al.%20%282017%29_The%20neuroscience%20of%20inspirational%20leadership_Journal%20of%20Management.pdf?dl=0">Author’s copy (PDF)</a>
+            </div>
+              <p class="note">The publisher lists no separate registration, protocol, analysis plan, materials or code for this paper.</p>
+              <p class="access"><strong>Data access</strong> <span>The article page does not say how to request participant or brain imaging data.</span></p>
+            </details>
           </div>
-          <a href="#guide" class="paper-note">Field guide</a>
-        </div>
-        <div id="publication-list">
-          <article>
-            <span class="year">2021</span>
-            <div class="entry">
-              <h3><a href="https://doi.org/10.1186/s40814-020-00751-6">A 16-week aerobic exercise and mindfulness-based intervention on chronic psychosocial stress: a pilot and feasibility study</a></h3>
-              <p class="authors">G. A. Prochilo, R. J. S. Costa, C. Hassed, R. Chambers &amp; P. Molenberghs</p>
-              <p class="journal">Pilot and Feasibility Studies, 7, 64</p>
-            </div>
-            <div class="resources">
-              <a class="paper" href="https://doi.org/10.1186/s40814-020-00751-6"><svg aria-hidden="true"><use href="#doc"/></svg>Article</a>
-              <a class="code" href="https://github.com/gprochilo/stress_trial"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
-            </div>
-          </article>
-          <article>
-            <span class="year">2019</span>
-            <div class="entry">
-              <h3><a href="https://doi.org/10.15626/MP.2018.935">An extended commentary on post-publication peer review in organizational neuroscience</a></h3>
-              <p class="authors">G. A. Prochilo, W. R. Louis, S. Bode, H. Zacher &amp; P. Molenberghs</p>
-              <p class="journal">Meta-Psychology, 3</p>
-            </div>
-            <div class="resources">
-              <a class="paper" href="https://doi.org/10.15626/MP.2018.935"><svg aria-hidden="true"><use href="#doc"/></svg>Article</a>
-              <a class="code" href="https://github.com/gprochilo/org_neuro_com"><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
-            </div>
-          </article>
-          <article>
-            <span class="year">2017</span>
-            <div class="entry">
-              <h3><a href="https://doi.org/10.1177/0149206314565242">The neuroscience of inspirational leadership: the importance of collective-oriented language and shared group membership</a></h3>
-              <p class="authors">P. Molenberghs, G. Prochilo, N. K. Steffens, H. Zacher &amp; S. A. Haslam</p>
-              <p class="journal">Journal of Management, 43(7), 2168–2194</p>
-            </div>
-            <div class="resources">
-              <a class="paper" href="https://doi.org/10.1177/0149206314565242"><svg aria-hidden="true"><use href="#doc"/></svg>Article</a>
-              <a class="code" hidden><svg aria-hidden="true"><use href="#github"/></svg>Code</a>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section id="contact" tabindex="-1" aria-labelledby="contact-title">
-        <div class="wrap">
-          <h2 id="contact-title">Contact<span class="stop">.</span></h2>
-          <p data-field="contactText">For research, teaching and supervision enquiries</p>
-          <div class="address"><a data-link="email" href="mailto:gprochilo@isn.edu.au" data-field="email">gprochilo@isn.edu.au</a>
-            <button class="copy" type="button" aria-label="Copy email address" title="Copy email address" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
-            <span role="status" class="feedback"></span>
-          </div>
-          <div class="profiles">
-            <a data-link="institution" href="https://www.isn.edu.au/guy-procholio-profile">ISN staff profile</a>
-            <a data-link="linkedin" href="https://www.linkedin.com/in/guyprochilo/">LinkedIn</a>
-            <a href="cv.pdf" target="_blank" rel="noopener">Selected CV (PDF, <span data-field="cvDate">December 2026</span>)</a>
-          </div>
-          <footer>
-            <span>© <span data-field="shortName">Guy Prochilo</span></span>
-            <button type="button" class="style-switch dynamic">View plain version</button>
-            <a href="#about">Back to top</a>
-          </footer>
-        </div>
-      </section>
-    </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p data-field="contactText">For research, teaching and supervision enquiries</p>
+      <p class="address">
+        <a data-link="email" href="mailto:gprochilo@isn.edu.au" data-field="email">gprochilo@isn.edu.au</a>
+        <button id="copy" type="button" aria-label="Copy email address" title="Copy email address" hidden>
+          <svg viewBox="0 0 24 24" class="sheets" aria-hidden="true"><rect x="8.5" y="8.5" width="12.5" height="13" rx="2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v10A1.5 1.5 0 0 0 4 15.5h1"/></svg>
+          <svg viewBox="0 0 24 24" class="check" aria-hidden="true"><path d="m4 12 5.25 5.25L20 6.5"/></svg>
+        </button>
+        <span id="feedback" role="status"></span>
+      </p>
+      <div class="links">
+        <a data-link="institution" href="https://www.isn.edu.au/guy-procholio-profile">ISN staff profile</a>
+        <a href="cv.pdf" target="_blank" rel="noopener">Selected CV (PDF, <span data-field="cvDate">December 2026</span>)</a>
+      </div>
+    </section>
   </main>
-  <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM15 8a5.5 5.5 0 0 1 0 8M18 4.6a10 10 0 0 1 0 14.8"/></symbol>
-    <symbol id="doc" viewBox="0 0 24 24"><path d="M13.5 2.25H6A1.8 1.8 0 0 0 4.25 4v16A1.8 1.8 0 0 0 6 21.75h12A1.8 1.8 0 0 0 19.75 20V8.5Zm0 0V8.5h6.25M8 13h8m-8 4h5"/></symbol>
-    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .65a11.63 11.63 0 0 0-3.68 22.66c.58.11.79-.25.79-.56v-2.17c-3.25.69-3.94-1.38-3.94-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.05-.72.08-.7.08-.7 1.17.09 1.79 1.21 1.79 1.21 1.04 1.77 2.73 1.26 3.4.96.11-.74.41-1.25.75-1.54-2.6-.29-5.32-1.3-5.32-5.74 0-1.28.46-2.31 1.2-3.13-.13-.29-.51-1.48.11-3.08 0 0 .98-.31 3.21 1.2a11.3 11.3 0 0 1 5.83 0c2.23-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.13 3.08.74.82 1.19 1.85 1.19 3.13 0 4.46-2.74 5.44-5.34 5.73.42.36.8 1.08.8 2.17v3.17c0 .31.21.67.8.56A11.63 11.63 0 0 0 12 .65Z"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="13" rx="2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v10A1.5 1.5 0 0 0 4 15.5h1"/></symbol>
-  </svg>
+  <footer>
+    <span>© <span data-field="shortName">Guy Prochilo</span></span>
+  </footer>
+  </div>
 </body>
 </html>
