@@ -135,34 +135,125 @@ if (typeof document !== "undefined") {
   if (document.getElementById("pronounce")) setUpProfile();
 }
 
-// Keep bookmarks from the earlier, single-page portfolio usable.
-function legacyDestination(search,hash) {
-  const id=hash.slice(1);
-  const archivePage=new URLSearchParams(search).get("view")==="supervision";
-  if (id==="archive" || id==="filters" || /^project-[a-zA-Z0-9]+$/.test(id)) return "supervision.html"+hash;
-  if (["units","approach","isn403","evaluations","program","assessment","accreditation","software","training","evidence","mentoring"].includes(id)) return "teaching.html"+hash;
-  if (["equivalence","power","intervals","effects","randomisation","synthesis","missing","jamovi"].includes(id)) return "resources.html"+hash;
-  if (["mindfulness","apps","presentations"].includes(id)) return "research.html"+hash;
-  if (archivePage && ["how","doctoral","enquiries"].includes(id)) return "supervision.html"+hash;
-  return archivePage && ["","archive","supervision","top","about"].includes(id) ? "supervision.html" : "";
-}
+// Old internal links still refer to the summaries on the earlier homepage.
+const earlierSections = new Map(Object.entries({
+  "units-taught":"units", "teaching-links":"isn403", "approach":"isn403",
+  "thesis-archive":"archive", "archive-title":"archive", "service-title":"service",
+  "curriculum-summary":"leadership", "equivalence-example":"equivalence",
+  "exercise-links":"resources", "completed-trials":"guide", "research-projects":"guide"
+}));
+
 function setUpPortfolio() {
-  const home=document.body.dataset.page==="index";
-  const reveal=hash=>{
-    if (home) {
-      const target=legacyDestination(location.search,hash);
-      if (target) { location.replace(target);return; }
+  const bar = document.getElementById("bookbar");
+  const panels = Array.from(document.querySelectorAll("[data-panel]"));
+  const projects = Array.from(document.querySelectorAll(".project"));
+  const sectionFor = hash => document.getElementById(earlierSections.get(hash.slice(1)) || hash.slice(1));
+
+  // Grouped native details handle disclosure even without scripts. Use the
+  // same boundaries on browsers that do not support the name attribute yet.
+  function openPanel(panel) {
+    const group = panel.getAttribute("name");
+    if (group) {
+      for (const other of panels) {
+        if (other !== panel && other.open && other.getAttribute("name") === group) other.open = false;
+      }
     }
-    const element=document.getElementById(hash.slice(1));
-    if(element && element.tagName==="DETAILS") element.open=true;
-  };
-  reveal(location.hash);
-  window.addEventListener("hashchange",()=>reveal(location.hash));
-  for (const a of document.querySelectorAll("#chapters a")) {
-    a.addEventListener("click",e=>{
-      if (!e.ctrlKey&&!e.shiftKey&&!e.metaKey&&!e.altKey) reveal(a.hash);
+    // A search may deliberately show matches from several projects at once.
+    if (panel.classList.contains("project") && document.getElementById("archive-reset").hidden) {
+      for (const other of projects) if (other !== panel && other.open) other.open = false;
+    }
+    panel.open = true;
+  }
+  function showTarget(target) {
+    if (!target) return;
+    const project = target.closest(".project");
+    if (project && project.hidden) {
+      document.getElementById("archive-reset").click();
+      address("#"+project.id);
+    }
+    const parents = [];
+    for (let panel=target.closest("details"); panel; panel=panel.parentElement?.closest("details")) {
+      parents.unshift(panel);
+    }
+    for (const panel of parents) openPanel(panel);
+  }
+  function address(hash) {
+    if (hash === location.hash) return;
+    // Change the copyable link without forcing a jump when reading in place.
+    try { window.history.replaceState(window.history.state, "", hash); }
+    catch { /* Some local file viewers disable history changes. */ }
+  }
+
+  for (const panel of [...panels, ...projects]) {
+    const summary=panel.querySelector("summary");
+    summary.addEventListener("click", event => {
+      if (event.defaultPrevented || event.target.closest("a")) return;
+      event.preventDefault();
+      const wasOpen=panel.open;
+      const oldTop=summary.getBoundingClientRect().top;
+      if (wasOpen) {
+        panel.open=false;
+        const from=sectionFor(location.hash);
+        if (from && panel.contains(from)) {
+          address(panel.classList.contains("project") ? "#archive" : "#"+panel.closest("section").id);
+        }
+      } else {
+        openPanel(panel);
+        address("#"+panel.id);
+      }
+      // Closing a long exercise above this one can move the selected row by
+      // a screen or more. Keep that row under the pointer where possible.
+      const after=summary.getBoundingClientRect().top;
+      const minY=bar.getBoundingClientRect().bottom+10;
+      const maxY=wasOpen ? window.innerHeight-40 : window.innerHeight-Math.min(200,window.innerHeight*.34);
+      const desired=Math.max(minY,Math.min(oldTop,maxY));
+      if (Math.abs(after-desired)>1) window.scrollBy(0,after-desired);
     });
   }
+
+  // A filter can replace or close the bookmarked project. Link back to the
+  // archive instead of leaving an unrelated project in the address bar.
+  function searchChanged() {
+    if (location.hash.startsWith("#project-")) address("#archive");
+  }
+  for (const control of ["topic-filter","year-filter","degree-filter","archive-reset"]) {
+    const input = document.getElementById(control);
+    if (input) input.addEventListener(control==="archive-reset"?"click":control==="topic-filter"?"input":"change",searchChanged);
+  }
+
+  // Open the destination before the browser follows the anchor. Repeated
+  // clicks on the same link work even when no hashchange event fires.
+  for (const a of document.querySelectorAll("#chapters a")) {
+    a.addEventListener("click",event=>{
+      if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+      const target=sectionFor(a.hash);
+      showTarget(target);
+      if (target && event.detail===0) {
+        const focus=target.tagName==="DETAILS" ? target.querySelector("summary") : target;
+        if (focus===target) focus.setAttribute("tabindex","-1");
+        window.requestAnimationFrame(()=>focus.focus({preventScroll:true}));
+      }
+    });
+  }
+  function readAddress(initial=false) {
+    const archiveLink=initial && new URLSearchParams(location.search).get("view")==="supervision";
+    const hash=archiveLink && ["","#top","#about","#supervision"].includes(location.hash)
+      ? "#archive" : location.hash;
+    if (!hash) return;
+    const target=sectionFor(hash);
+    if (!target) return;
+    const adjusted=hash!==location.hash || earlierSections.has(hash.slice(1));
+    const closed=target.closest("details") && !target.closest("details").open;
+    if (adjusted) address("#"+target.id);
+    showTarget(target);
+    if (adjusted || closed) {
+      window.requestAnimationFrame(()=>{
+        if (sectionFor(location.hash)===target) target.scrollIntoView({block:"start"});
+      });
+    }
+  }
+  readAddress(true);
+  window.addEventListener("hashchange",()=>readAddress());
 }
 
 function setUpArchive() {
@@ -206,7 +297,6 @@ function setUpArchive() {
     search.focus({preventScroll:true});
   });
   get("filters").hidden=false;
-  get("search-entry").hidden=false;
   if(year.value||degree.value||search.value)update();
 }
 
@@ -287,52 +377,110 @@ function setUpLessons() {
   compare();
 }
 if (typeof window!=="undefined" && typeof document!=="undefined") {
-  setUpPortfolio();
   if (document.getElementById("topic-filter")) setUpArchive();
   if (document.getElementById("power-input")) setUpLessons();
+  setUpPortfolio();
 }
 
 function setUpContents() {
   const sidebar = document.getElementById("sidebar");
   if (!sidebar || typeof window === "undefined" || !window.matchMedia) return;
   const menu = document.getElementById("menu");
-  const here = document.getElementById("here");
+  const bar = document.getElementById("bookbar");
   const small = window.matchMedia("(max-width: 55rem)");
-  const chapters = Array.from(document.querySelectorAll("#chapters a"), link => ({
-    link,
-    section: document.getElementById(link.hash.slice(1))
-  })).filter(entry => entry.section && !entry.link.closest("[hidden]"));
-  if (!chapters.length) return;
-
-  function expand(value) {
-    sidebar.classList.toggle("open", value);
-    menu.setAttribute("aria-expanded", String(value));
-  }
-  function layout() {
-    expand(false);
-    menu.hidden = !small.matches;
-    markSection();
-  }
-
-  // Read the document position without scrolling it or changing the URL.
+  const chapters = Array.from(sidebar.querySelectorAll("[data-chapter]"), item => ({
+    item, title: item.querySelector(".chapter-link"), button: item.querySelector(".branch"),
+    links: item.querySelectorAll("a"), list: item.querySelector(".subsections")
+  }));
+  const here = [];
   let current;
+  function disclose(chapter, open) {
+    chapter.list.hidden = !open;
+    chapter.button.setAttribute("aria-expanded", String(open));
+  }
+  function follow(link) {
+    if (sidebar.hidden || sidebar.scrollHeight <= sidebar.clientHeight) return;
+    const pane = sidebar.getBoundingClientRect();
+    const box = link.getBoundingClientRect();
+    if (link.classList.contains("chapter-link")) {
+      const list = link.closest("[data-chapter]").querySelector(".subsections");
+      if (!list.hidden) {
+        const lower = Math.min(list.getBoundingClientRect().bottom, box.top + sidebar.clientHeight - 16);
+        if (lower > pane.bottom) {
+          sidebar.scrollTop += lower - pane.bottom + 8;
+          return;
+        }
+      }
+    }
+    if (box.top < pane.top) sidebar.scrollTop -= pane.top - box.top + 8;
+    else if (box.bottom > pane.bottom) sidebar.scrollTop += box.bottom - pane.bottom + 8;
+  }
+  function select(entry, explicit = false) {
+    if (!entry || (entry === current && !explicit)) return;
+    const chapter = entry.chapter;
+    if (explicit || !current || current.chapter !== chapter) {
+      for (const candidate of chapters) {
+        disclose(candidate, candidate === chapter);
+        candidate.item.classList.toggle("active", candidate === chapter);
+      }
+    }
+    if (current) current.link.removeAttribute("aria-current");
+    entry.link.setAttribute("aria-current", "location");
+    current = entry;
+    follow(chapter.list.hidden ? chapter.title : entry.link);
+  }
+  function showMenu(show) {
+    sidebar.hidden = !show;
+    menu.setAttribute("aria-expanded", String(show));
+    if (show && current) follow(current.chapter.list.hidden ? current.chapter.title : current.link);
+  }
+  for (const chapter of chapters) {
+    chapter.button.hidden = false;
+    chapter.button.addEventListener("click", () => {
+      const opening = chapter.list.hidden;
+      for (const other of chapters) disclose(other, opening && other === chapter);
+      follow(opening ? chapter.title : chapter.button);
+    });
+    for (const link of chapter.links) {
+      link.removeAttribute("aria-current");
+      const url = link.getAttribute("href");
+      const section = url.startsWith("#") && document.getElementById(url.slice(1));
+      const entry = section && {chapter, link, section, hash: url};
+      if (entry) here.push(entry);
+      link.addEventListener("click", event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (entry) select(entry, true);
+        if (small.matches) showMenu(false);
+      });
+    }
+  }
+
+  // Only the links on this page participate in scroll tracking. Keep the
+  // requested heading selected when several targets share the last screen.
+  const byHash = () => here.find(entry => entry.hash === location.hash);
   function markSection() {
-    const edge = (small.matches ? menu.getBoundingClientRect().bottom : 0) + 36;
-    let next = chapters[0];
-    for (const chapter of chapters) {
-      if (chapter.section.getBoundingClientRect().top > edge) break;
-      next = chapter;
+    const barBottom = bar.getBoundingClientRect().bottom;
+    const edge = barBottom + 35;
+    let first, last, latest;
+    let firstY = Infinity, lastY = -Infinity, latestY = -Infinity;
+    for (const entry of here) {
+      const y = entry.section.getBoundingClientRect().top;
+      if (y < firstY) { first = entry; firstY = y; }
+      if (y > lastY) { last = entry; lastY = y; }
+      if (y <= edge && y >= latestY) { latest = entry; latestY = y; }
     }
-    // Several of the final headings can share the same scroll position.
-    if ((window.scrollY > 0 || location.hash) && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-      next = chapters.find(chapter => chapter.link.hash === location.hash &&
-        chapter.section.getBoundingClientRect().top >= -2) || chapters[chapters.length - 1];
+    let next = latest || first;
+    const target = byHash();
+    if (target && target.section.open) {
+      const y = target.section.getBoundingClientRect().top;
+      if (y >= barBottom - 2 && y <= window.innerHeight - 75 && next.chapter === target.chapter) next = target;
     }
-    if (next === current) return;
-    for (const {link} of chapters) link.removeAttribute("aria-current");
-    next.link.setAttribute("aria-current", "location");
-    here.textContent = next.link.textContent.trim();
-    current = next;
+    const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (bottom) {
+      if (target && target.section.getBoundingClientRect().top >= barBottom - 2) next = target;
+      else if (window.scrollY > 1) next = last;
+    }
+    select(next);
   }
   let queued = false;
   function track() {
@@ -343,30 +491,46 @@ function setUpContents() {
       markSection();
     });
   }
-  menu.addEventListener("click", () => expand(!sidebar.classList.contains("open")));
-  sidebar.addEventListener("click", event => {
-    if (event.target.closest("a")) expand(false);
+  function layout() {
+    showMenu(!small.matches);
+    track();
+  }
+  menu.addEventListener("click", () => {
+    if (sidebar.hidden && current) select(current, true);
+    showMenu(sidebar.hidden);
+    if (small.matches && !sidebar.hidden && current) {
+      const target = current.chapter.list.hidden ? current.chapter.title : current.link;
+      target.focus({preventScroll:true});
+    }
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && sidebar.classList.contains("open")) {
-      expand(false);
+    if (event.key === "Escape" && !sidebar.hidden && (small.matches || sidebar.contains(event.target))) {
+      showMenu(false);
       menu.focus({preventScroll:true});
     }
   });
   function dismiss(event) {
-    if (sidebar.classList.contains("open") && !sidebar.contains(event.target)) expand(false);
+    if (small.matches && !sidebar.hidden && !sidebar.contains(event.target) && !menu.contains(event.target)) {
+      showMenu(false);
+    }
   }
   document.addEventListener("pointerdown", dismiss);
   document.addEventListener("focusin", dismiss);
+  window.addEventListener("hashchange", () => {
+    select(byHash(), true);
+    track();
+  });
   window.addEventListener("scroll", track, {passive:true});
   window.addEventListener("resize", track);
-  document.addEventListener("toggle", track, true);
-  window.addEventListener("hashchange", track);
   window.addEventListener("pageshow", track);
+  document.addEventListener("toggle", track, true);
   if (small.addEventListener) small.addEventListener("change", layout);
   else small.addListener(layout);
   sidebar.classList.add("enhanced");
-  layout();
+  menu.hidden = false;
+  showMenu(!small.matches);
+  select(byHash() || here[0], true);
+  track();
 }
 
 if (typeof document !== "undefined") setUpContents();
